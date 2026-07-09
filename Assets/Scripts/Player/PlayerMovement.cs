@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D _rb;
 
     //움직임 변수
-    private Vector2 _moveVelocity;
+    public float HorizontalVelocity { get; private set; }
     private bool _isFacingRight;
 
     //충돌 확인 변수
@@ -56,12 +56,14 @@ public class PlayerMovement : MonoBehaviour
         CountTimers();
         // 입력/조건은 update에서, 실제 움직임/물리 행동은 FixedUpdate 구분
         JumpChecks();
+        LandCheck();
     }
 
     private void FixedUpdate()
     {
         CollisionChecks();
         Jump();
+        Fall();
 
         // 바닥, 공중에 따른 가속, 감속 적용
         if(_isGrounded)
@@ -72,31 +74,41 @@ public class PlayerMovement : MonoBehaviour
         {
             Move(MoveStats.AirAcceleration, MoveStats.AirDeceleration, InputManager.Movement);
         }
+        ApplyVelocity();
+
         _animator.SetFloat("yVelocity", VerticalVelocity);
+    }
+
+    private void ApplyVelocity()
+    {
+        // clamp fall speed
+        VerticalVelocity = Mathf.Clamp(VerticalVelocity, -MoveStats.MaxFallSpeed, 50f);
+
+        _rb.linearVelocity = new Vector2(HorizontalVelocity, VerticalVelocity);
     }
 
     #region Movement
 
     private void Move(float acceleration, float deceleration, Vector2 moveInput)
     {
-        if(moveInput != Vector2.zero) // 움직임 입력이 있으면 acceleration
+        if(Mathf.Abs(moveInput.x) >= MoveStats.MoveThreshold)
         {
             // player 방향 확인
             TurnCheck(moveInput);
 
-            Vector2 targetVelocity = Vector2.zero;
-            targetVelocity = new Vector2(moveInput.x, 0f) * MoveStats.MaxWalkSpeed;
+            float targetVelocity = 0f;
+            targetVelocity = moveInput.x * MoveStats.MaxWalkSpeed;
 
             // 부드러운 전환 (lerp)
-            _moveVelocity = Vector2.Lerp(_moveVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
-            _rb.linearVelocity = new Vector2(_moveVelocity.x, _rb.linearVelocity.y);
+            HorizontalVelocity = Mathf.Lerp(HorizontalVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
+            //_rb.linearVelocity = new Vector2(_moveVelocity.x, _rb.linearVelocity.y);
 
             _animator.SetBool("isRunning", true);
         }
-        else // 움직임 입력이 없으면 deceleration
+        else if (Mathf.Abs(moveInput.x) < MoveStats.MoveThreshold)
         {
-            _moveVelocity = Vector2.Lerp(_moveVelocity, Vector2.zero, deceleration * Time.fixedDeltaTime);
-            _rb.linearVelocity = new Vector2(_moveVelocity.x, _rb.linearVelocity.y);
+            HorizontalVelocity = Mathf.Lerp(HorizontalVelocity, 0f, deceleration * Time.fixedDeltaTime);
+            //_rb.linearVelocity = new Vector2(_moveVelocity.x, _rb.linearVelocity.y);
 
             _animator.SetBool("isRunning", false);
         }
@@ -176,18 +188,6 @@ public class PlayerMovement : MonoBehaviour
         // When multi jump (TODO)
         // Air jump (after coyote time) (TODO: deduct 2 jumps when double jump is possible)
 
-        // Landed (reset flags)
-        if ((_isJumping || _isFalling) && _isGrounded && VerticalVelocity <= 0f)
-        {
-            _isJumping = false;
-            _isFalling = false;
-            _isFastFalling = false;
-            _fastFallTime = 0f;
-            _isPastApexThreshold = false;
-
-            VerticalVelocity = Physics2D.gravity.y;
-            
-        }
     }
 
     private void InitiateJump()
@@ -233,7 +233,7 @@ public class PlayerMovement : MonoBehaviour
                     }
                 }
                 // gravity on ascending but not past apex threshold
-                else
+                else if(!_isFastFalling)
                 {
                     VerticalVelocity += MoveStats.Gravity * Time.fixedDeltaTime;
                     if(_isPastApexThreshold)
@@ -271,19 +271,38 @@ public class PlayerMovement : MonoBehaviour
             _fastFallTime += Time.fixedDeltaTime;
         }
 
-        // normal gravity (jump x)
-        if(!_isGrounded && !_isJumping)
+    }
+
+    #endregion
+
+    #region Land/Fall
+
+    private void LandCheck()
+    {
+        // Landed (reset flags)
+        if ((_isJumping || _isFalling) && _isGrounded && VerticalVelocity <= 0f)
         {
-            if(!_isFalling)
+            _isJumping = false;
+            _isFalling = false;
+            _isFastFalling = false;
+            _fastFallTime = 0f;
+            _isPastApexThreshold = false;
+
+            VerticalVelocity = Physics2D.gravity.y;
+        }
+    }
+
+    private void Fall()
+    {
+        // normal gravity (jump x)
+        if (!_isGrounded && !_isJumping)
+        {
+            if (!_isFalling)
             {
                 _isFalling = true;
             }
             VerticalVelocity += MoveStats.Gravity * Time.fixedDeltaTime;
         }
-        // clamp fall speed
-        VerticalVelocity = Mathf.Clamp(VerticalVelocity, -MoveStats.MaxFallSpeed, 50f);
-
-        _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, VerticalVelocity);
     }
 
     #endregion
