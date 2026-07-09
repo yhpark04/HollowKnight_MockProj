@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     public PlayerMovementStats MoveStats;
     [SerializeField] private Collider2D _feetColl;
     [SerializeField] private Collider2D _bodyColl;
+    [SerializeField] private Animator _animator;
 
     private Rigidbody2D _rb;
 
@@ -71,6 +72,7 @@ public class PlayerMovement : MonoBehaviour
         {
             Move(MoveStats.AirAcceleration, MoveStats.AirDeceleration, InputManager.Movement);
         }
+        _animator.SetFloat("yVelocity", VerticalVelocity);
     }
 
     #region Movement
@@ -88,11 +90,15 @@ public class PlayerMovement : MonoBehaviour
             // 부드러운 전환 (lerp)
             _moveVelocity = Vector2.Lerp(_moveVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
             _rb.linearVelocity = new Vector2(_moveVelocity.x, _rb.linearVelocity.y);
+
+            _animator.SetBool("isRunning", true);
         }
         else // 움직임 입력이 없으면 deceleration
         {
             _moveVelocity = Vector2.Lerp(_moveVelocity, Vector2.zero, deceleration * Time.fixedDeltaTime);
             _rb.linearVelocity = new Vector2(_moveVelocity.x, _rb.linearVelocity.y);
+
+            _animator.SetBool("isRunning", false);
         }
     }
 
@@ -137,7 +143,7 @@ public class PlayerMovement : MonoBehaviour
         // Jump button released
         if(InputManager.JumpWasReleased)
         {
-            if( >0)
+            if( _jumpBufferTime>0)
             {
                 _jumpReleasedDuringBuffer = true;
             }
@@ -159,7 +165,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         // initiate jump (jump buffering + coyote time)
-        if(_jumpBufferTime > 0f && !_isJumping && (!_isGrounded || _coyoteTimer > 0f)) {
+        if(_jumpBufferTime > 0f && !_isJumping && (_isGrounded || _coyoteTimer > 0f)) {
             InitiateJump();
             if(_jumpReleasedDuringBuffer) // bunny hop when jump pressed and released during buffer window
             {
@@ -180,6 +186,7 @@ public class PlayerMovement : MonoBehaviour
             _isPastApexThreshold = false;
 
             VerticalVelocity = Physics2D.gravity.y;
+            
         }
     }
 
@@ -276,7 +283,7 @@ public class PlayerMovement : MonoBehaviour
         // clamp fall speed
         VerticalVelocity = Mathf.Clamp(VerticalVelocity, -MoveStats.MaxFallSpeed, 50f);
 
-        _rb.linearVelocity = new Vector2(_rb.linearVelocity.y, VerticalVelocity);
+        _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, VerticalVelocity);
     }
 
     #endregion
@@ -294,6 +301,8 @@ public class PlayerMovement : MonoBehaviour
             _isGrounded = true;
         }
         else { _isGrounded = false; }
+
+        _animator.SetBool("isGrounded", _isGrounded);
     }
 
     private void BumpedHead()

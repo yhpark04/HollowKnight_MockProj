@@ -19,9 +19,9 @@ public class PlayerMovementStats : ScriptableObject
 
     [Header("Jump")]
     public float JumpHeight = 6.5f;
-    [Range(1f, 1.1f)] public float JumpHeightCompensationFactor = 1.054f;
+    //[Range(1f, 1.1f)] public float JumpHeightCompensationFactor = 1.054f;
     public float TimeTillJumpApex = 0.35f;
-    [Range(0.01f, 5f)] public float GravityOnReleaseMultiplier = 2f;
+    //[Range(0.01f, 5f)] public float GravityOnReleaseMultiplier = 2f;
     public float MaxFallSpeed = 26f;
     [Range(1, 5)] public int NumberOfJumpsAllowed = 1;
 

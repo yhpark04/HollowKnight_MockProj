@@ -1161,11 +1161,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 51a767758984edc4b9bfc803f9c586e2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.26
+      value: -3.68
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 51a767758984edc4b9bfc803f9c586e2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.75
+      value: -2.8
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 51a767758984edc4b9bfc803f9c586e2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1242,6 +1242,7 @@ MonoBehaviour:
   MoveStats: {fileID: 11400000, guid: 6a1261eee30e906448ec2d9f6061f3c2, type: 2}
   _feetColl: {fileID: 1808811039}
   _bodyColl: {fileID: 1125293506}
+  _animator: {fileID: 2050823816}
   _jumpBufferTime: 0
   _coyoteTimer: 0
 --- !u!50 &2050823815
@@ -1271,6 +1272,11 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!95 &2050823816 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1160356261127867848, guid: 51a767758984edc4b9bfc803f9c586e2, type: 3}
+  m_PrefabInstance: {fileID: 2050823811}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
