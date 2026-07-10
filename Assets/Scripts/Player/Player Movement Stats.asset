@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51e875005b3c5ca409ff2fa4eb8d4372, type: 3}
   m_Name: Player Movement Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementStats
-  MaxWalkSpeed: 6.3
+  MoveThreshold: 0.25
+  MaxWalkSpeed: 6
   GroundAcceleration: 5
   GroundDeceleration: 12
   AirAcceleration: 5
@@ -23,7 +24,7 @@ MonoBehaviour:
   GroundDetectionRayLength: 0.02
   HeadDetectionRayLength: 0.02
   HeadWidth: 0.563
-  JumpHeight: 2.18
+  JumpHeight: 2
   TimeTillJumpApex: 0.35
   MaxFallSpeed: 16.4
   NumberOfJumpsAllowed: 1

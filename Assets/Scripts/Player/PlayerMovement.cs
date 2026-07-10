@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// code by Sasquatch B Studios (THANK YOU)
+// code by Sasquatch B Studios :]
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D _rb;
 
     //움직임 변수
-    public float HorizontalVelocity { get; private set; }
+    public float HorizontalVelocity { get; set; }
     private bool _isFacingRight;
 
     //충돌 확인 변수
@@ -28,9 +28,12 @@ public class PlayerMovement : MonoBehaviour
     private bool _isJumping;
     private bool _isFastFalling;
     private bool _isFalling;
-    private float _fastFallTime;
+    [SerializeField]private float _fastFallTime;
     private float _fastFallReleaseSpeed;
     //private int _numberOfJumpsUsed; //(TODO)
+
+    // Dash 변수
+    public bool canDash;
 
     // 최고점(apex) 도달 변수
     private float _apexPoint;
@@ -318,6 +321,7 @@ public class PlayerMovement : MonoBehaviour
         if(_groundHit.collider != null)
         {
             _isGrounded = true;
+            canDash = true;
         }
         else { _isGrounded = false; }
 

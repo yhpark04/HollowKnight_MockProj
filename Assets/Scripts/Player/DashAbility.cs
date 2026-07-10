@@ -10,11 +10,16 @@ public class DashAbility : AbilitySO
     public override void ActivateSkill(GameObject parent)
     {
         Debug.Log("Activated Dash");
-        Rigidbody2D rb = parent.GetComponent<Rigidbody2D>();
+        PlayerMovement player = parent.GetComponent<PlayerMovement>();
 
-        _dashDirection = InputManager.Movement;
+        if(player.canDash)
+        {
+            _dashDirection = InputManager.Movement;
+
+            player.HorizontalVelocity = _dashDirection.x * dashVelocity;
+            player.canDash = false;
+        }
         
-        rb.linearVelocity = _dashDirection * dashVelocity;
 
     }
 }

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Dash
   m_EditorClassIdentifier: Assembly-CSharp::DashAbility
   name: Dash
-  cooldownTime: 0.5
-  activeTime: 1
-  dashVelocity: 50
+  cooldownTime: 0.1
+  activeTime: 0.3
+  dashVelocity: 15
