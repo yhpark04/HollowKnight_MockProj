@@ -8,9 +8,13 @@ public class InputManager : MonoBehaviour
     public static bool JumpWasPressed;
     public static bool JumpIsHeld;
     public static bool JumpWasReleased;
+    public static bool DashWasPressed;
+    public static bool AttackWasPressed;
 
     private InputAction _moveAction;
     private InputAction _jumpAction;
+    private InputAction _dashAction;
+    private InputAction _attackAction;
 
     private void Awake()
     {
@@ -18,6 +22,8 @@ public class InputManager : MonoBehaviour
 
         _moveAction = PlayerInput.actions["Move"];
         _jumpAction = PlayerInput.actions["Jump"];
+        _dashAction = PlayerInput.actions["Dash"];
+        _attackAction = PlayerInput.actions["Attack"];
 
     }
 
@@ -28,6 +34,9 @@ public class InputManager : MonoBehaviour
         JumpWasPressed = _jumpAction.WasPressedThisFrame();
         JumpIsHeld = _jumpAction.IsPressed();
         JumpWasReleased = _jumpAction.WasReleasedThisFrame();
+        DashWasPressed = _dashAction.WasPressedThisFrame();
+        AttackWasPressed = _attackAction.WasPressedThisFrame();
+
     }
 
 

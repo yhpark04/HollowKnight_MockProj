@@ -21,7 +21,7 @@ public class AbilityHolder : MonoBehaviour
         switch(state)
         {
             case AbilityState.ready:
-                if(Input.GetKeyDown(key))
+                if(InputManager.DashWasPressed)
                 {
                     ability.ActivateSkill(gameObject);
                     state = AbilityState.active;

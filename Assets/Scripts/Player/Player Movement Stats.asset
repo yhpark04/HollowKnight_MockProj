@@ -23,13 +23,23 @@ MonoBehaviour:
     m_Bits: 256
   GroundDetectionRayLength: 0.02
   HeadDetectionRayLength: 0.02
+  WallDetectionRayLength: 0.125
   HeadWidth: 0.563
   JumpHeight: 2
   TimeTillJumpApex: 0.35
   MaxFallSpeed: 16.4
   NumberOfJumpsAllowed: 1
   TimeForUpwardsCancel: 0.161
+  JumpCutMultiplier: 0.4
   ApexThreshold: 0.97
   ApexHangTime: 0.075
   JumpBufferTime: 0.1
   JumpCoyoteTime: 0.1
+  DashVelocity: 10
+  DashDuration: 0.09
+  WallSlideSpeed: 0
+  WallJumpHorizontalVelocity: 5
+  WallJumpVerticalVelocity: 10
+  WallJumpControlLockTime: 0.9
+  AttackDuration: 0.3
+  HurtStunDuration: 2

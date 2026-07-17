@@ -16,6 +16,7 @@ public class PlayerMovementStats : ScriptableObject
     public LayerMask GroundLayer;
     public float GroundDetectionRayLength = 0.02f;
     public float HeadDetectionRayLength = 0.02f;
+    public float WallDetectionRayLength = 0.125f;
     [Range(0f, 1f)] public float HeadWidth = 0.75f;
 
     [Header("Jump")]
@@ -28,6 +29,7 @@ public class PlayerMovementStats : ScriptableObject
 
     [Header("Jump Cut")]
     [Range(0.02f, 0.3f)] public float TimeForUpwardsCancel = 0.027f;
+    public float JumpCutMultiplier = 0.4f;
 
     [Header("Jump Apex")]
     [Range(0.5f, 1f)] public float ApexThreshold = 0.97f;
@@ -38,6 +40,23 @@ public class PlayerMovementStats : ScriptableObject
 
     [Header("Jump Coyote Time")]
     [Range(0f, 1f)] public float JumpCoyoteTime = 0.1f;
+
+    [Header("Dash")]
+    public float DashVelocity = 2f;
+    public float DashDuration = 0.1f;
+
+    [Header("Wall Jump/Slide")]
+    public float WallSlideSpeed = 2f;
+    public float WallJumpHorizontalVelocity = 2f;
+    public float WallJumpVerticalVelocity = 1f;
+    public float WallJumpControlLockTime = 0.1f;
+
+    [Header("Attack")]
+    public float AttackDuration = 1f;
+
+    [Header("Hurt")]
+    public float HurtStunDuration = 2f;
+
 
     public float Gravity { get; private set; }
     public float InitialJumpVelocity { get; private set; }
