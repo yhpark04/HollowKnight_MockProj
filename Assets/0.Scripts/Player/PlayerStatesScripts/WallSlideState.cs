@@ -14,7 +14,7 @@ public class WallSlideState : IPlayerState
 
     public void PhysicsTick(PlayerMovement player)
     {
-        player.VerticalVelocity = Mathf.Max(player.VerticalVelocity - player.MoveStats.Gravity * Time.fixedDeltaTime,
+        player.VerticalVelocity = Mathf.Max(player.VerticalVelocity + player.MoveStats.Gravity * Time.fixedDeltaTime,
             -player.MoveStats.WallSlideSpeed);
         player.HorizontalVelocity = 0f;
     }

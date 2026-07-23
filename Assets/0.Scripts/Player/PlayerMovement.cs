@@ -9,8 +9,15 @@ public class PlayerMovement : MonoBehaviour
     public PlayerMovementStats MoveStats;
     [SerializeField] private Collider2D _feetColl;
     [SerializeField] private Collider2D _bodyColl;
-    public Animator _animator;
+    [SerializeField] private Animator _animator;
+    public Animator Animator => _animator;
     [SerializeField] private SpriteRenderer _spriteRend;
+
+    [Header("Attack Hitboxes")]
+    [SerializeField] private AttackHitbox _sideHitbox;
+    [SerializeField] private AttackHitbox _upHitbox;
+    [SerializeField] private AttackHitbox _downHitbox;
+
 
     private Rigidbody2D _rb;
 
@@ -133,15 +140,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void Turn(bool turnRight)
     {
-        if(turnRight)
+        _isFacingRight = turnRight;
+
+        Vector3 scale = transform.localScale;
+        scale.x = turnRight ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        transform.localScale = scale;
+    }
+
+    public void FaceDirection(bool faceRight)
+    {
+        if(faceRight != _isFacingRight)
         {
-            _isFacingRight = true;
-            _spriteRend.flipX = false;
-        }
-        else
-        {
-            _isFacingRight = false;
-            _spriteRend.flipX = true;
+            Turn(faceRight);
         }
     }
 
@@ -183,6 +193,18 @@ public class PlayerMovement : MonoBehaviour
     public bool CanWallSlide() =>
         Abilities != null && Abilities.HasWallJump && !IsGrounded && IsTouchingWall() && VerticalVelocity <=0f;
 
+    public AttackHitbox GetHitbox(AttackDirection dir)
+    {
+        switch (dir)
+        {
+            case AttackDirection.Up:
+                return _upHitbox;
+            case AttackDirection.Down:
+                return _downHitbox;
+            default:
+                return _sideHitbox;
+        }
+    }
     #endregion
 
     #region Timer

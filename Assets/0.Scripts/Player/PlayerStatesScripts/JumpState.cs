@@ -67,6 +67,13 @@ public class JumpState : IPlayerState
         if (player.Abilities.HasDash && InputManager.DashWasPressed)
         {
             player.StateMachine.ChangeState(player.States.Dash, player);
+            return;
+        }
+
+        if(InputManager.AttackWasPressed)
+        {
+            player.StateMachine.ChangeState(player.States.Attack, player);
+            
         }
     }
 

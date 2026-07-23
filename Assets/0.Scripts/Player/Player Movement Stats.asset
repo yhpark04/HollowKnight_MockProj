@@ -37,9 +37,10 @@ MonoBehaviour:
   JumpCoyoteTime: 0.1
   DashVelocity: 10
   DashDuration: 0.09
-  WallSlideSpeed: 0
+  WallSlideSpeed: 3
   WallJumpHorizontalVelocity: 5
   WallJumpVerticalVelocity: 10
   WallJumpControlLockTime: 0.9
   AttackDuration: 0.3
+  PogoBounceVelocity: 5
   HurtStunDuration: 2

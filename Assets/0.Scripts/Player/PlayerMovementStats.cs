@@ -53,6 +53,7 @@ public class PlayerMovementStats : ScriptableObject
 
     [Header("Attack")]
     public float AttackDuration = 1f;
+    public float PogoBounceVelocity = 5f;
 
     [Header("Hurt")]
     public float HurtStunDuration = 2f;
