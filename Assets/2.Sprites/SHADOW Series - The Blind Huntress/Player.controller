@@ -205,13 +205,13 @@ AnimatorStateMachine:
     m_Position: {x: 620, y: 680, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -5206269959091967143}
-    m_Position: {x: 300, y: 610, z: 0}
+    m_Position: {x: -100, y: 40, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2117610666872065308}
-    m_Position: {x: 140, y: 390, z: 0}
+    m_Position: {x: 0, y: -100, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5316137616799333265}
-    m_Position: {x: 190, y: 510, z: 0}
+    m_Position: {x: 30, y: 520, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2660840540844300072}
     m_Position: {x: 30, y: 460, z: 0}
