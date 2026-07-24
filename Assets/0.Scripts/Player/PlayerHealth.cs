@@ -15,7 +15,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public int MaxHealth => _maxHealth;
     public bool IsInvincible => _invincibilityTimer > 0f;
 
-    public event Action<int, int> OnHealthUpdate; // (current, max)
+    //public event Action<int, int> OnHealthUpdate; // (current, max)
     public event Action OnDeath;
 
     private void Awake()
@@ -43,7 +43,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         _movement.States.Hurt.KnockbackVelocity = knockbackDir * _knockbackForce;
         _movement.StateMachine.ChangeState(_movement.States.Hurt, _movement);
 
-        OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
+        //OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
+        EventBus.Publish(new HealthUpdateEvent(_currentHealth, _maxHealth));
         if(_currentHealth <=0)
         {
             OnDeath?.Invoke();
@@ -53,6 +54,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public void Heal(int amount)
     {
         _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
-        OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
+        //OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
+        EventBus.Publish(new HealthUpdateEvent(_currentHealth, _maxHealth));
     }
 }

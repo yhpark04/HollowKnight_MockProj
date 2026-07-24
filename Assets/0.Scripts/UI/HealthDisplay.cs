@@ -3,29 +3,38 @@ using UnityEngine.UI;
 
 public class HealthDisplay : MonoBehaviour
 {
-    public int health;
-    public int maxHealth;
+    private int _currentHealth;
+    private int _maxHealth;
 
-    public Sprite emptyHeart;
-    public Sprite fullHeart;
-    public Image[] hearts;
+    [SerializeField] private Sprite emptyHeart;
+    [SerializeField] private Sprite fullHeart;
+    [SerializeField] private Image[] hearts;
 
-    public PlayerHealth playerHealth;
+    //[SerializeField] private PlayerHealth playerHealth;
 
-    private void Update()
+    private void OnEnable()
     {
-        health = playerHealth.CurrentHealth;
-        maxHealth = playerHealth.MaxHealth;
+        EventBus.Subscribe<HealthUpdateEvent>(OnPlayerHealthUpdate);
+    }
+    private void OnDisable()
+    {
+        EventBus.UnSubscribe<HealthUpdateEvent>(OnPlayerHealthUpdate);
+    }
+    private void OnPlayerHealthUpdate(HealthUpdateEvent e)
+    {
+        
+        _currentHealth = e.CurrentHealth;
+        _maxHealth = e.MaxHealth;
 
         for(int i = 0; i < hearts.Length;i++)
         {
-            if (i < health)
+            if (i < _currentHealth)
             {
                 hearts[i].sprite = fullHeart;
             }
             else hearts[i].sprite = emptyHeart;
 
-            if (i < maxHealth)
+            if (i < _maxHealth)
             {
                 hearts[i].enabled = true;
             }

@@ -12,7 +12,6 @@ public class PlayerStateMachine
 
     public void ChangeState(IPlayerState newState, PlayerMovement player)
     {
-        Debug.Log($"Changing from {CurrentState} to {newState}");
 
         if (CurrentState == newState) return;
 

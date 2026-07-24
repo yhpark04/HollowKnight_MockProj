@@ -194,8 +194,8 @@ TextureImporter:
         y: 2
         width: 32
         height: 34
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 9
+      pivot: {x: 0.5033493, y: -0.050452866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -278,12 +278,12 @@ TextureImporter:
       name: Mushroom-Run_7
       rect:
         serializedVersion: 2
-        x: 586
+        x: 583
         y: 2
         width: 32
         height: 34
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 9
+      pivot: {x: 0.50120354, y: -0.034105226}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
