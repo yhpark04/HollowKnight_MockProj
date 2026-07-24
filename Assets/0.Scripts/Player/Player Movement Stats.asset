@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Player Movement Stats
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementStats
   MoveThreshold: 0.25
-  MaxWalkSpeed: 6
+  MaxWalkSpeed: 12
   GroundAcceleration: 5
   GroundDeceleration: 12
   AirAcceleration: 5
@@ -25,7 +25,7 @@ MonoBehaviour:
   HeadDetectionRayLength: 0.02
   WallDetectionRayLength: 0.125
   HeadWidth: 0.563
-  JumpHeight: 2
+  JumpHeight: 4
   TimeTillJumpApex: 0.35
   MaxFallSpeed: 16.4
   NumberOfJumpsAllowed: 1
@@ -35,12 +35,12 @@ MonoBehaviour:
   ApexHangTime: 0.075
   JumpBufferTime: 0.1
   JumpCoyoteTime: 0.1
-  DashVelocity: 10
+  DashVelocity: 17
   DashDuration: 0.09
   WallSlideSpeed: 3
-  WallJumpHorizontalVelocity: 5
-  WallJumpVerticalVelocity: 10
+  WallJumpHorizontalVelocity: 10
+  WallJumpVerticalVelocity: 17
   WallJumpControlLockTime: 0.9
   AttackDuration: 0.3
-  PogoBounceVelocity: 5
+  PogoBounceVelocity: 10
   HurtStunDuration: 2
