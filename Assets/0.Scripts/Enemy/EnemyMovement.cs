@@ -34,6 +34,7 @@ public class EnemyMovement : MonoBehaviour, IDamageable
             Die();
         }
     }
+
     protected virtual void Die()
     {
         if (_rb != null) _rb.linearVelocity = Vector2.zero;
@@ -42,20 +43,20 @@ public class EnemyMovement : MonoBehaviour, IDamageable
         GetComponent<Collider2D>().enabled = false;
         Destroy(gameObject, 1.5f);
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        CheckContactDamage(collision.gameObject);
-    }
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log("Trigger Event detected");
+
         CheckContactDamage(collision.gameObject);
     }
 
     private void CheckContactDamage(GameObject target)
     {
+        //Debug.Log(target.transform.root);
+
         if(((1<<target.layer) & playerLayer) != 0 || target.CompareTag("Player")) {
-            if(target.TryGetComponent<IDamageable>(out var playerDamageable))
+            if(target.transform.root.TryGetComponent<IDamageable>(out var playerDamageable))
             {
                 playerDamageable.TakeDamage(contactDamage, transform.position);
             }

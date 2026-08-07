@@ -1,16 +1,13 @@
-using System.Runtime.CompilerServices;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class MushroomEnemy : EnemyMovement
+public class MushroomAI : EnemyMovement
 {
     enum EnemyState
     {
         Idle,
         Patrol,
         Chase,
+        Attack,
         Die,
     };
 
@@ -22,10 +19,12 @@ public class MushroomEnemy : EnemyMovement
     [Header("Timers")]
     [SerializeField] private float idleTime = 2f;
     [SerializeField] private float patrolTime = 4f;
+    [SerializeField] private float attackTime = 2f;
 
     [Header("Player Detection")]
     [SerializeField] private float detectionDistance = 6f;
     [SerializeField] private Transform playerTransform;
+    [SerializeField] private float attackDistance = 2f;
 
     [Header("Ground/Wall Detection")]
     [SerializeField] private LayerMask groundLayer;
@@ -57,9 +56,13 @@ public class MushroomEnemy : EnemyMovement
     {
         if (_currentState == EnemyState.Die) return;
 
-        if(DetectPlayer())
+        if(DetectPlayer() && Vector2.Distance(transform.position, playerTransform.position) > attackDistance) // 플레이어를 발견했고 공격거리보다 멀때  
         {
             _currentState = EnemyState.Chase;
+        }
+        else if (Vector2.Distance(transform.position, playerTransform.position) <= attackDistance)
+        {
+            _currentState = EnemyState.Attack;
         }
 
         switch (_currentState)
@@ -73,6 +76,9 @@ public class MushroomEnemy : EnemyMovement
             case EnemyState.Chase:
                 Chase();
                 break;
+            case EnemyState.Attack:
+                Attack();
+                break;
         }
     }
 
@@ -81,19 +87,32 @@ public class MushroomEnemy : EnemyMovement
         if (playerTransform == null) return false;
 
         float distance = Vector2.Distance(transform.position, playerTransform.position);
+        
 
         if(distance <= detectionDistance)
         {
-            // line of sight
+            // check line of sight
             Vector2 dirToPlayer = (playerTransform.position - transform.position).normalized;
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, dirToPlayer, detectionDistance, LayerMask.GetMask("Ground", "Player"));
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, dirToPlayer, detectionDistance, LayerMask.GetMask("Player", "Ground"));
 
-            if(hit.collider != null && hit.collider.CompareTag("Player"))
+            if (hit.collider != null && hit.collider.CompareTag("Player"))
             {
                 return true;
             }
         }
         return false;
+    }
+
+    public override void TakeDamage(int amount, Vector2 sourcePosition)
+    {
+        base.TakeDamage(amount, sourcePosition);
+
+        if (currentHealth <= 0) _currentState = EnemyState.Die;
+        
+        if(_currentState != EnemyState.Die)
+        {
+            // add a stun delay
+        }
     }
 
     //private void SetDirection()
@@ -135,7 +154,6 @@ public class MushroomEnemy : EnemyMovement
 
         if(IsHittingWall() || IsLedgeAhead())
         {
-            
             _currentDirection *= -1;
             UpdateSpriteDirection();
         }
@@ -148,8 +166,6 @@ public class MushroomEnemy : EnemyMovement
             _stateTimer = 0;
             _currentState = EnemyState.Idle;
         }
-
-
     }
 
     private void Chase()
@@ -172,6 +188,20 @@ public class MushroomEnemy : EnemyMovement
         {
             _currentState = EnemyState.Idle;
         }
+    }
+
+    private void Attack() {
+        _rb.linearVelocity = new Vector2(0, _rb.linearVelocity.y);
+        //_animator.SetBool("isAttacking", true);
+        // 공격 애니메이션 + player takedamage 부르기
+        _stateTimer += Time.deltaTime;
+        if (_stateTimer >= attackTime)
+        {
+            _stateTimer = 0;
+            //_animator.SetBool("isAttacking", false);
+            _currentState = EnemyState.Idle;
+        }
+        
     }
 
     private bool IsHittingWall()
@@ -202,9 +232,11 @@ public class MushroomEnemy : EnemyMovement
 
     private void OnDrawGizmos()
     {
+        // detection range gizmos
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectionDistance);
 
+        // ledge gizmos
         Gizmos.color = Color.yellow;
         Vector2 rayOrigin = (Vector2)transform.position + new Vector2(_currentDirection * (_halfWidth + 0.1f), -0.1f);
         Gizmos.DrawRay(rayOrigin, Vector2.down * ledgeCheckDistance);
