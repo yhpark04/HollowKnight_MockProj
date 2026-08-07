@@ -1,134 +1,65 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour, IDamageable
 {
-    [Header("References")]
-    [SerializeField] private Rigidbody2D _rb;
-    [SerializeField] private SpriteRenderer _sr;
-    [SerializeField] private Animator _animator;
+    [Header("Base Settings")]
+    [SerializeField] protected int maxHealth = 5;
+    [SerializeField] protected int contactDamage = 1;
+    [SerializeField] protected LayerMask playerLayer;
 
-    [SerializeField] private int currentHealth;
-    [SerializeField] private int maxHealth = 5;
+    protected int currentHealth;
 
-    [SerializeField] private float speed = 5f;
-    [SerializeField] private int startDirection = -1;
-    private int _currentDirection = 1;
-    private float _halfWidth;
-    private Vector2 movement;
+    protected Rigidbody2D _rb;
+    protected SpriteRenderer _sr;
+    protected Animator _animator;
 
-    [SerializeField] private float idleDelayTime = 2f;
-    [SerializeField] private float timeBetweenIdle = 5f;
-    private float _idleTimer;
-    private float _idleBetweenTimer;
-
-    enum EnemyState
+    protected virtual void Awake()
     {
-        Idle,
-        Move,
-        Attack,
-        Die,
-    };
-
-    private EnemyState _currentState = EnemyState.Idle;
-
-    private void Start()
+        _rb = GetComponent<Rigidbody2D>();
+        _sr = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
+    }
+    protected virtual void Start()
     {
-        _halfWidth = _sr.bounds.extents.x;
-        _currentDirection = startDirection;
-
-        _sr.flipX = startDirection == 1 ? true : false;
-        
         currentHealth = maxHealth;
-        
     }
-
-    private void Update()
+    
+    public virtual void TakeDamage(int amount, Vector2 sourcePosition)
     {
-        switch(_currentState)
-        {
-            case EnemyState.Idle:
-                Idle();
-                break;
-            case EnemyState.Move:
-                Move();
-                break;
-            case EnemyState.Attack:
-                Attack();
-                break;
-            case EnemyState.Die:
-                Die();
-                break;
-        }
-    }
+        if (_animator != null && currentHealth > 1) _animator.SetTrigger("hurtTrigg");
 
-    private void SetDirection()
-    {
-        if (Physics2D.Raycast(transform.position, Vector2.right, _halfWidth + 0.1f, LayerMask.GetMask("Ground")) &&
-            _rb.linearVelocity.x > 0)
-        {
-            _currentDirection *= -1;
-            _sr.flipX = false;
-        }
-        else if(Physics2D.Raycast(transform.position, Vector2.left, _halfWidth + 0.1f, LayerMask.GetMask("Ground")) &&
-            _rb.linearVelocity.x < 0)
-        {
-            _currentDirection *= -1;
-            _sr.flipX = true;
-        }
-
-    }
-
-    private void Idle()
-    {
-        _idleTimer += Time.deltaTime;
-        _animator.SetBool("isRunning", false);
-        
-        if (_idleTimer > idleDelayTime)
-        {
-            _currentState = EnemyState.Move;
-            _idleTimer = 0;
-        }
-
-        
-    }
-    private void Move()
-    {
-        _animator.SetBool("isRunning", true);
-        movement.x = speed * _currentDirection;
-        movement.y = _rb.linearVelocity.y;
-        _rb.linearVelocity = movement;
-
-        SetDirection();
-
-        _idleBetweenTimer += Time.deltaTime;
-        
-
-        if(_idleBetweenTimer > timeBetweenIdle)
-        {
-            _currentState = EnemyState.Idle;
-            _idleBetweenTimer = 0;
-        }
-
-        
-    }
-    private void Attack()
-    {
-
-    }
-    public void TakeDamage(int amount, Vector2 sourcePosition)
-    {
         currentHealth -= amount;
-        Debug.Log($"Enemy Current Health is {currentHealth}");
-
-        if (currentHealth <= 0)
-        {
-            _currentState = EnemyState.Die;
+        if(currentHealth <= 0 ) {
+            Die();
         }
     }
-    private void Die()
+    protected virtual void Die()
     {
-        _animator.SetTrigger("deadTrigg");
-        Destroy(gameObject, 2f);
+        if (_rb != null) _rb.linearVelocity = Vector2.zero;
+        if (_animator != null) _animator.SetTrigger("deadTrigg");
+        
+        GetComponent<Collider2D>().enabled = false;
+        Destroy(gameObject, 1.5f);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        CheckContactDamage(collision.gameObject);
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        CheckContactDamage(collision.gameObject);
+    }
+
+    private void CheckContactDamage(GameObject target)
+    {
+        if(((1<<target.layer) & playerLayer) != 0 || target.CompareTag("Player")) {
+            if(target.TryGetComponent<IDamageable>(out var playerDamageable))
+            {
+                playerDamageable.TakeDamage(contactDamage, transform.position);
+            }
+        }
     }
 
 }
