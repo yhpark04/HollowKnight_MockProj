@@ -7,8 +7,7 @@ public class RoomChangeTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        RoomTransitionManager manager = collision.GetComponent<RoomTransitionManager>();
-        
+        RoomTransitionManager manager = collision.GetComponentInParent<RoomTransitionManager>();
         if(manager != null)
         {
             manager.EnterRoom(targetScene, spawnID);

@@ -163,7 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42f9eb498e0189f40bf750a76472472c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnID: RoomA
+  spawnID: DoorA
 --- !u!1 &202781261
 GameObject:
   m_ObjectHideFlags: 0
@@ -176,7 +176,7 @@ GameObject:
   - component: {fileID: 202781262}
   - component: {fileID: 202781264}
   m_Layer: 0
-  m_Name: SceneChanger(BossRoom)
+  m_Name: SceneChanger(DoorB)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -257,7 +257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomChangeTrigger
   targetScene: BossRoom
-  spawnID: BossRoom
+  spawnID: DoorB
 --- !u!1 &414433344
 GameObject:
   m_ObjectHideFlags: 0
@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42f9eb498e0189f40bf750a76472472c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnID: BossRoom
+  spawnID: DoorB
 --- !u!1 &434465110
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,7 +558,7 @@ GameObject:
   - component: {fileID: 945326499}
   - component: {fileID: 945326501}
   m_Layer: 0
-  m_Name: SceneChanger(RoomA)
+  m_Name: SceneChanger(DoorA)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -639,7 +639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomChangeTrigger
   targetScene: RoomA
-  spawnID: RoomA
+  spawnID: DoorA
 --- !u!1 &1003864408
 GameObject:
   m_ObjectHideFlags: 0
