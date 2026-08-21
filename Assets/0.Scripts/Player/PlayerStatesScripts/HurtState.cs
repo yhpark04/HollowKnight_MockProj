@@ -9,6 +9,7 @@ public class HurtState : IPlayerState
         _timer = player.MoveStats.HurtStunDuration;
         player.HorizontalVelocity = KnockbackVelocity.x;
         player.VerticalVelocity = KnockbackVelocity.y;
+
     }
 
     public void Exit(PlayerMovement player)

@@ -43,4 +43,4 @@ MonoBehaviour:
   WallJumpControlLockTime: 0.9
   AttackDuration: 0.3
   PogoBounceVelocity: 10
-  HurtStunDuration: 2
+  HurtStunDuration: 1

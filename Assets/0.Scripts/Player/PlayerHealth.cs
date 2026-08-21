@@ -39,9 +39,17 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         _currentHealth = Mathf.Max(0, _currentHealth - amount);
         _invincibilityTimer = _invincibilityDuration;
 
-        Vector2 knockbackDir = ((Vector2)transform.position - sourcePosition).normalized;
+        _movement.Animator.SetTrigger("hurtTrigg");
+        //Vector2 knockbackDir = ((Vector2)transform.position - sourcePosition).normalized; //(피봇 위치 이슈)
+        float directionX = transform.position.x < sourcePosition.x ? -1f : 1f;
+        Vector2 knockbackDir = new Vector2(directionX, 0.5f).normalized;
+
         _movement.States.Hurt.KnockbackVelocity = knockbackDir * _knockbackForce;
+
+
         _movement.StateMachine.ChangeState(_movement.States.Hurt, _movement);
+
+        
 
         //OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
         EventBus.Publish(new HealthUpdateEvent(_currentHealth, _maxHealth));

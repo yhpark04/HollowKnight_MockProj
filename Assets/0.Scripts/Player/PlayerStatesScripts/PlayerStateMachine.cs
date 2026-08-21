@@ -13,7 +13,9 @@ public class PlayerStateMachine
     public void ChangeState(IPlayerState newState, PlayerMovement player)
     {
 
-        if (CurrentState == newState) return;
+        if (CurrentState == newState)
+            return;
+
 
         CurrentState?.Exit(player);
         CurrentState = newState;

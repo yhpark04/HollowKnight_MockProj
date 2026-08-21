@@ -82,6 +82,8 @@ public class PlayerMovement : MonoBehaviour
         VerticalVelocity = Mathf.Clamp(VerticalVelocity, -MoveStats.MaxFallSpeed, 50f);
 
         _rb.linearVelocity = new Vector2(HorizontalVelocity, VerticalVelocity);
+
+        //Debug.Log($"6. Rigidbody velocity: {HorizontalVelocity}, {VerticalVelocity}");
     }
 
     #region State Helpers

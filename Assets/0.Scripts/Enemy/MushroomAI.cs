@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR;
 
 public class MushroomAI : EnemyMovement
 {
@@ -55,15 +56,6 @@ public class MushroomAI : EnemyMovement
     private void Update()
     {
         if (_currentState == EnemyState.Die) return;
-
-        if(DetectPlayer() && Vector2.Distance(transform.position, playerTransform.position) > attackDistance) // 플레이어를 발견했고 공격거리보다 멀때  
-        {
-            _currentState = EnemyState.Chase;
-        }
-        else if (Vector2.Distance(transform.position, playerTransform.position) <= attackDistance)
-        {
-            _currentState = EnemyState.Attack;
-        }
 
         switch (_currentState)
         {
@@ -137,12 +129,25 @@ public class MushroomAI : EnemyMovement
         if (_animator != null) _animator.SetBool("isRunning", false);
         _rb.linearVelocity = new Vector2(0, _rb.linearVelocity.y);
 
+        if(DetectPlayer())
+        {
+            float distance = Vector2.Distance(transform.position, playerTransform.position);
+            if(distance <= attackDistance)
+            {
+                ChangeState(EnemyState.Attack);
+            }
+            else
+            {
+                ChangeState(EnemyState.Chase);
+            }
+            return;
+        }
+
         _stateTimer += Time.deltaTime;
         
         if (_stateTimer >= idleTime)
         {
-            _stateTimer = 0;
-            _currentState = EnemyState.Patrol;
+            ChangeState(EnemyState.Patrol);
         }
 
     }
@@ -151,6 +156,19 @@ public class MushroomAI : EnemyMovement
     {
         _animator.SetBool("isRunning", true);
         
+        if(DetectPlayer())
+        {
+            float distance = Vector2.Distance(transform.position, playerTransform.position);
+            if(distance <= attackDistance)
+            {
+                ChangeState(EnemyState.Attack);
+            }
+            else
+            {
+                ChangeState(EnemyState.Chase);
+            }
+            return;
+        }
 
         if(IsHittingWall() || IsLedgeAhead())
         {
@@ -163,8 +181,7 @@ public class MushroomAI : EnemyMovement
         _stateTimer += Time.deltaTime;
         if (_stateTimer >= patrolTime)
         {
-            _stateTimer = 0;
-            _currentState = EnemyState.Idle;
+            ChangeState(EnemyState.Idle);
         }
     }
 
@@ -176,7 +193,20 @@ public class MushroomAI : EnemyMovement
             return;
         }
 
-        if (_animator != null) _animator.SetBool("isRunning", true);
+        float distance = Vector2.Distance(transform.position, playerTransform.position);
+        if (distance <= attackDistance)
+        {
+            ChangeState(EnemyState.Attack);
+            return;
+        }
+
+        if(distance > detectionDistance * 1.5f) {
+            ChangeState(EnemyState.Idle);
+            return;
+        }
+
+        if (_animator != null)
+            _animator.SetBool("isRunning", true);
 
         float directionToPlayer = playerTransform.position.x - transform.position.x;
         _currentDirection = directionToPlayer > 0 ? 1 : -1;
@@ -184,24 +214,43 @@ public class MushroomAI : EnemyMovement
 
         _rb.linearVelocity = new Vector2(chaseSpeed * _currentDirection, _rb.linearVelocity.y);
 
-        if (Vector2.Distance(transform.position, playerTransform.position) > detectionDistance * 1.5f)
-        {
-            _currentState = EnemyState.Idle;
-        }
+       
     }
 
     private void Attack() {
         _rb.linearVelocity = new Vector2(0, _rb.linearVelocity.y);
-        //_animator.SetBool("isAttacking", true);
-        // 공격 애니메이션 + player takedamage 부르기
         _stateTimer += Time.deltaTime;
         if (_stateTimer >= attackTime)
         {
             _stateTimer = 0;
-            //_animator.SetBool("isAttacking", false);
-            _currentState = EnemyState.Idle;
+            float distance = Vector2.Distance(transform.position, playerTransform.position);
+            if(distance <= attackDistance)
+            {
+                //아직도 공격범위에 있을때 공격할려면 공격 쿨다운 넣기 (TODO)
+                _currentState = EnemyState.Idle;
+            }
+            else
+            {
+                _currentState = EnemyState.Chase;
+            }
+
         }
         
+    }
+    private void ChangeState(EnemyState newState)
+    {
+        if (_currentState == newState) return;
+
+        _currentState = newState;
+        _stateTimer = 0f;
+
+        switch(newState)
+        {
+            case EnemyState.Attack:
+                _animator.SetBool("isRunning", false);
+                _animator.SetTrigger("attackTrigg");
+                break;
+        }
     }
 
     private bool IsHittingWall()
