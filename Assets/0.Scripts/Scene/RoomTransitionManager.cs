@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class RoomTransitionManager : MonoBehaviour
 {
+    [SerializeField] private ScreenFader screenFader;
     private bool _isTransitioning;
     private string currentRoom = "";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,6 +23,8 @@ public class RoomTransitionManager : MonoBehaviour
 
     private IEnumerator Transition(string sceneName, string spawnID)
     {
+        yield return screenFader.Fade(0f, 1f, 0.5f);
+
         if(!string.IsNullOrEmpty(currentRoom))
         {
             yield return SceneManager.UnloadSceneAsync(currentRoom);
@@ -34,8 +37,10 @@ public class RoomTransitionManager : MonoBehaviour
 
         currentRoom = SceneManager.GetActiveScene().name;
         SetupRoom(spawnID);
+        yield return screenFader.Fade(1f, 0f, 1f);
 
         _isTransitioning = false;
+
     }
 
     private void SetupRoom(string spawnID)
