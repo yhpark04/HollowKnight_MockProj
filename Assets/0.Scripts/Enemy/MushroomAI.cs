@@ -224,7 +224,12 @@ public class MushroomAI : EnemyMovement
         {
             _stateTimer = 0;
             float distance = Vector2.Distance(transform.position, playerTransform.position);
-            if(distance <= attackDistance)
+            
+            float directionToPlayer = playerTransform.position.x - transform.position.x;
+            _currentDirection = directionToPlayer > 0 ? 1 : -1;
+            UpdateSpriteDirection();
+
+            if (distance <= attackDistance)
             {
                 //아직도 공격범위에 있을때 공격할려면 공격 쿨다운 넣기 (TODO)
                 _currentState = EnemyState.Idle;
