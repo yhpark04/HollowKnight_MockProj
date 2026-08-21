@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.XR;
 
 public class MushroomAI : EnemyMovement
 {
@@ -48,6 +47,11 @@ public class MushroomAI : EnemyMovement
         _currentDirection = startDirection;
 
         _col = GetComponent<Collider2D>();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if(player != null)
+        {
+            playerTransform = player.transform;
+        }
 
         UpdateSpriteDirection();
 
