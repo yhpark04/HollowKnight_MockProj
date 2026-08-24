@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2306904918093097821}
   - component: {fileID: 3106193916775821455}
-  m_Layer: 7
+  - component: {fileID: 4258132178395303276}
+  m_Layer: 0
   m_Name: AttackColl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78,6 +79,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.2934363, y: 2.0703068}
   m_EdgeRadius: 0
+--- !u!114 &4258132178395303276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813378909432931625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c307996aebecbc468be7a196ba916dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackHitbox
+  damage: 1
 --- !u!1 &6030320003830361159
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,7 +112,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7221375388170574864
 Transform:
   m_ObjectHideFlags: 0

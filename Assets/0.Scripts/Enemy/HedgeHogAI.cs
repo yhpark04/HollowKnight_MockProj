@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HedgeHogAI : EnemyMovement
 {
-    public float moveSpeed;
+    [SerializeField ] private float moveSpeed;
     public GameObject[] wayPoints;
 
     int nextWaypoint = 1;

@@ -30,6 +30,8 @@ public class EnemyMovement : MonoBehaviour, IDamageable
         if (_animator != null && currentHealth > 1) _animator.SetTrigger("hurtTrigg");
 
         currentHealth -= amount;
+        currentHealth = Mathf.Max(currentHealth, 0);
+
         if(currentHealth <= 0 ) {
             Die();
         }
@@ -50,7 +52,7 @@ public class EnemyMovement : MonoBehaviour, IDamageable
         CheckContactDamage(collision.gameObject);
     }
 
-    private void CheckContactDamage(GameObject target)
+    protected virtual void CheckContactDamage(GameObject target)
     {
         //Debug.Log(target.transform.root);
 
