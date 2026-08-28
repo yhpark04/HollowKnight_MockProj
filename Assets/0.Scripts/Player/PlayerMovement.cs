@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 
 // code by Sasquatch B Studios :] refactored for state pattern
 
@@ -18,6 +17,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private AttackHitbox _upHitbox;
     [SerializeField] private AttackHitbox _downHitbox;
 
+    [SerializeField] private GameObject fireballPref;
+    [SerializeField] private Transform firepoint;
 
     private Rigidbody2D _rb;
 
@@ -66,6 +67,7 @@ public class PlayerMovement : MonoBehaviour
         CountTimers();
         // 입력/조건은 update에서, 실제 움직임/물리 행동은 FixedUpdate 구분
         StateMachine.Tick(this);
+
     }
 
     private void FixedUpdate()
@@ -195,6 +197,8 @@ public class PlayerMovement : MonoBehaviour
     public bool CanWallSlide() =>
         Abilities != null && Abilities.HasWallJump && !IsGrounded && IsTouchingWall() && VerticalVelocity <=0f;
 
+    public bool CanHeal() =>
+        Abilities != null && Abilities.HasHeal && IsGrounded && HorizontalVelocity <= 0.01f;
     public AttackHitbox GetHitbox(AttackDirection dir)
     {
         switch (dir)

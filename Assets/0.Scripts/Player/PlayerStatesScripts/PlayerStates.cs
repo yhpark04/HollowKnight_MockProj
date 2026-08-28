@@ -8,4 +8,5 @@ public class PlayerStates
     public WallJumpState WallJump { get; } = new WallJumpState();
     public AttackState Attack { get; } = new AttackState();
     public HurtState Hurt { get; } = new HurtState();
+    public HealState Heal { get; } = new HealState();
 }

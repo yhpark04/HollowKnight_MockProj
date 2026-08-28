@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 public struct HealthUpdateEvent
@@ -11,25 +12,24 @@ public struct HealthUpdateEvent
     }
 }
 
-//public struct HitEvent
-//{
-//    public GameObject Target;
-//    public int DamageAmount;
 
-//    public HitEvent(GameObject target, int damageAmount)
-//    {
-//        Target = target;
-//        DamageAmount = damageAmount;
-//    }
-//}
+public struct SoulAddedEvent
+{
+    public int SoulAmount;
+    public SoulAddedEvent(int amount)
+    {
+        SoulAmount = amount;
+    }
+}
 
-public struct SoulChangedEvent
+public struct SoulUpdateEvent
 {
     public int CurrentSoul;
     public int MaxSoul;
-    public SoulChangedEvent(int currentSoul, int maxSoul)
+    public SoulUpdateEvent(int currentSoul, int maxSoul)
     {
         CurrentSoul = currentSoul;
         MaxSoul = maxSoul;
     }
 }
+

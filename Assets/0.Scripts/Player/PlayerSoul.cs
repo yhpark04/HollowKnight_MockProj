@@ -4,19 +4,32 @@ public class PlayerSoul : MonoBehaviour
 {
     [SerializeField] private int maxSoul = 100;
     public int MaxSoul => maxSoul;
+
+
     [SerializeField] private int currentSoul = 0;
     public int CurrentSoul => currentSoul;
+
+
+    private void OnEnable()
+    {
+        EventBus.Subscribe<SoulAddedEvent>(AddSoul);
+    }
+
+    private void OnDisable()
+    {
+        EventBus.UnSubscribe<SoulAddedEvent>(AddSoul);
+    }
 
     public bool CheckEnoughSoul(int amount)
     {
         return currentSoul >= amount;
     }
 
-    public void AddSoul(int amount)
+    public void AddSoul(SoulAddedEvent e)
     {
-        currentSoul = Mathf.Clamp(currentSoul + amount, 0, maxSoul);
+        currentSoul = Mathf.Clamp(currentSoul + e.SoulAmount, 0, maxSoul);
 
-        EventBus.Publish(new SoulChangedEvent(currentSoul, maxSoul));
+        EventBus.Publish(new SoulUpdateEvent(currentSoul, maxSoul));
 
     }
 
@@ -28,8 +41,9 @@ public class PlayerSoul : MonoBehaviour
         }
 
         currentSoul -= amount;
-        EventBus.Publish(new SoulChangedEvent(currentSoul, maxSoul));
-        
+
+        EventBus.Publish(new SoulUpdateEvent(currentSoul, maxSoul));
+
         return true;
     }
 

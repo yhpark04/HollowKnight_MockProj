@@ -1,9 +1,6 @@
-using System.Threading;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class BeeAI : EnemyMovement, ISoulSource
+public class BeeAI : EnemyMovement
 {
     enum EnemyState
     {
@@ -19,7 +16,7 @@ public class BeeAI : EnemyMovement, ISoulSource
 
     [Header("Player Detection")]
     [SerializeField] private float detectionDistance = 8f;
-    [SerializeField] private Transform playerTransform;
+    private Transform playerTransform;
 
     [Header("Movement")]
     [SerializeField] private float hoverDistance = 4f;
@@ -31,12 +28,11 @@ public class BeeAI : EnemyMovement, ISoulSource
     [SerializeField] private float attackDuration = 0.4f;
     [SerializeField] private float attackCooldown = 1.5f;
 
+    [SerializeField] private Collider2D attackColl;
+
     private EnemyState _currentState = EnemyState.Idle;
     private float _stateTimer;
     private Vector2 _attackDirection;
-
-    [SerializeField] private int soulAmount = 10;
-    public int SoulAmount => soulAmount;
 
     protected override void Start()
     {
@@ -47,6 +43,8 @@ public class BeeAI : EnemyMovement, ISoulSource
         {
             playerTransform = player.transform;
         }
+
+        attackColl.enabled = false;
     }
     private void Update()
     {
@@ -171,6 +169,8 @@ public class BeeAI : EnemyMovement, ISoulSource
     private void Attack()
     {
         _rb.linearVelocity = _attackDirection * attackSpeed;
+        attackColl.enabled = true;
+
         _stateTimer += Time.deltaTime;
 
         if(_stateTimer >= attackDuration)
@@ -178,6 +178,8 @@ public class BeeAI : EnemyMovement, ISoulSource
             _stateTimer = 0f;
 
             _rb.linearVelocity = Vector2.zero;
+
+            attackColl.enabled = false;
 
             ChangeState(EnemyState.Return);
         }
@@ -240,5 +242,12 @@ public class BeeAI : EnemyMovement, ISoulSource
     protected override void CheckContactDamage(GameObject target)
     {
         // no contact damage
+    }
+
+    public override void TakeDamage(int amount, Vector2 sourcePosition)
+    {
+        base.TakeDamage(amount, sourcePosition);
+
+        if (currentHealth <= 0) _currentState = EnemyState.Die;
     }
 }

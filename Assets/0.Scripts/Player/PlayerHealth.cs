@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerMovement))] // 플레이만 가질 수 있다
+[RequireComponent(typeof(PlayerMovement))] // 플레이어만 가질 수 있다
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] private int _maxHealth = 5;
@@ -11,11 +11,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private int _currentHealth;
     private float _invincibilityTimer;
     private PlayerMovement _movement;
-    public int CurrentHealth => _currentHealth;
-    public int MaxHealth => _maxHealth;
+
     public bool IsInvincible => _invincibilityTimer > 0f;
 
-    //public event Action<int, int> OnHealthUpdate; // (current, max)
     public event Action OnDeath;
 
     private void Awake()
@@ -46,10 +44,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         _movement.States.Hurt.KnockbackVelocity = knockbackDir * _knockbackForce;
 
-
         _movement.StateMachine.ChangeState(_movement.States.Hurt, _movement);
-
-        
 
         //OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
         EventBus.Publish(new HealthUpdateEvent(_currentHealth, _maxHealth));

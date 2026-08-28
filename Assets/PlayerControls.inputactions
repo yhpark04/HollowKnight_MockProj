@@ -52,18 +52,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Heal",
+                    "name": "Cast",
                     "type": "Button",
                     "id": "a28372ab-fdd2-4f61-8430-72cbfe2f82f6",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "VSSpell",
-                    "type": "Button",
-                    "id": "2d5e7a2e-5e47-40b7-a442-30ac56dbb3e9",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -309,18 +300,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Heal",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "3e0a4c66-c550-46f1-bd50-550098470997",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "VSSpell",
+                    "action": "Cast",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

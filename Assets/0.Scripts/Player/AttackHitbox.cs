@@ -7,7 +7,6 @@ public class AttackHitbox : MonoBehaviour
 {
     [SerializeField] private LayerMask _hittableLayer;
     private Collider2D _collider;
-    private PlayerSoul _playerSoul;
 
     public event Action<Collider2D> OnHit;
 
@@ -15,7 +14,6 @@ public class AttackHitbox : MonoBehaviour
     {
         _collider = GetComponent<Collider2D>();
 
-        _playerSoul = GetComponentInParent<PlayerSoul>();
         //_collider.isTrigger = true;
         _collider.enabled = false;
     }
@@ -29,12 +27,5 @@ public class AttackHitbox : MonoBehaviour
         OnHit?.Invoke(collision);
 
         collision.GetComponent<IDamageable>()?.TakeDamage(1, transform.position);
-        
-        if(collision.TryGetComponent<ISoulSource>(out var source))
-        {
-            _playerSoul.AddSoul(source.SoulAmount);
-
-            _playerSoul.DebugSoulCheck();
-        }
     }
 }
