@@ -6,16 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/9.Scenes/SampleScene.unity
+    path: Assets/3.Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/9.Scenes/Bootstrap.unity
+    path: Assets/3.Scenes/Bootstrap.unity
     guid: 0d50e77ff63dd394c96df3442fa586e8
   - enabled: 1
-    path: Assets/9.Scenes/BossRoom.unity
+    path: Assets/3.Scenes/BossRoom.unity
     guid: 3e1b9317e63676d43968f57201c6642a
   - enabled: 1
-    path: Assets/9.Scenes/RoomA.unity
+    path: Assets/3.Scenes/RoomA.unity
     guid: b9cc9f1823c9fab4b984539fb71eeb4a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: de9724117a7fea5418a973bb77ec87dd, type: 3}

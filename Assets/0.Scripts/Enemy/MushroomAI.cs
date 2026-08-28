@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MushroomAI : EnemyMovement
+public class MushroomAI : EnemyMovement, ISoulSource
 {
     enum EnemyState
     {
@@ -38,6 +38,9 @@ public class MushroomAI : EnemyMovement
     private float _halfWidth;
     
     private float _stateTimer;
+
+    [SerializeField] private int soulAmount = 10;
+    public int SoulAmount => soulAmount;
 
     protected override void Start()
     {

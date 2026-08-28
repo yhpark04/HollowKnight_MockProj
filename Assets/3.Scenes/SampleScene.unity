@@ -232,6 +232,7 @@ MonoBehaviour:
   attackSpeed: 15
   attackDuration: 0.4
   attackCooldown: 1.5
+  soulAmount: 10
 --- !u!50 &170581090
 Rigidbody2D:
   serializedVersion: 5
@@ -4550,6 +4551,10 @@ PrefabInstance:
     - target: {fileID: 5922368622060689041, guid: b805350da94d1fc4e90578993a9b2f2c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6152743698665326665, guid: b805350da94d1fc4e90578993a9b2f2c, type: 3}
+      propertyPath: soulAmount
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6152743698665326665, guid: b805350da94d1fc4e90578993a9b2f2c, type: 3}
       propertyPath: 'wayPoints.Array.data[0]'

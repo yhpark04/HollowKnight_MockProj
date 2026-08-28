@@ -1,8 +1,9 @@
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class BeeAI : EnemyMovement
+public class BeeAI : EnemyMovement, ISoulSource
 {
     enum EnemyState
     {
@@ -33,6 +34,9 @@ public class BeeAI : EnemyMovement
     private EnemyState _currentState = EnemyState.Idle;
     private float _stateTimer;
     private Vector2 _attackDirection;
+
+    [SerializeField] private int soulAmount = 10;
+    public int SoulAmount => soulAmount;
 
     protected override void Start()
     {

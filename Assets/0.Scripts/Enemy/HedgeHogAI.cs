@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class HedgeHogAI : EnemyMovement
+public class HedgeHogAI : EnemyMovement, ISoulSource
 {
     [SerializeField ] private float moveSpeed;
     public GameObject[] wayPoints;
 
     int nextWaypoint = 1;
     float distToPoint;
+
+    [SerializeField] private int soulAmount = 6;
+    public int SoulAmount => soulAmount;
 
     void Update()
     {

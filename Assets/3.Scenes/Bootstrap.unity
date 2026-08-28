@@ -1777,6 +1777,7 @@ GameObject:
   - component: {fileID: 7387905686569895117}
   - component: {fileID: 7387905686569895118}
   - component: {fileID: 7387905686569895119}
+  - component: {fileID: 7387905686569895120}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Untagged
@@ -1910,6 +1911,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
   HasDash: 1
   HasWallJump: 1
+  HasHeal: 1
+  HasVSSpell: 1
 --- !u!114 &7387905686569895117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1958,6 +1961,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionManager
   screenFader: {fileID: 1266548516}
+--- !u!114 &7387905686569895120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4d1e8122db00147a3f56c41a35a58a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSoul
+  maxSoul: 100
+  currentSoul: 0
 --- !u!4 &7447645987451501216
 Transform:
   m_ObjectHideFlags: 0

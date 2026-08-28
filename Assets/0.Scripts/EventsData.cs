@@ -11,14 +11,25 @@ public struct HealthUpdateEvent
     }
 }
 
-public struct HitEvent
-{
-    public GameObject Target;
-    public int DamageAmount;
+//public struct HitEvent
+//{
+//    public GameObject Target;
+//    public int DamageAmount;
 
-    public HitEvent(GameObject target, int damageAmount)
+//    public HitEvent(GameObject target, int damageAmount)
+//    {
+//        Target = target;
+//        DamageAmount = damageAmount;
+//    }
+//}
+
+public struct SoulChangedEvent
+{
+    public int CurrentSoul;
+    public int MaxSoul;
+    public SoulChangedEvent(int currentSoul, int maxSoul)
     {
-        Target = target;
-        DamageAmount = damageAmount;
+        CurrentSoul = currentSoul;
+        MaxSoul = maxSoul;
     }
 }
