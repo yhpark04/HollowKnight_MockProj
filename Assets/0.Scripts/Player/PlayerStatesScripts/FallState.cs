@@ -1,4 +1,3 @@
-using UnityEngine;
 
 public class FallState : IPlayerState
 {
@@ -20,7 +19,9 @@ public class FallState : IPlayerState
 
     public void Tick(PlayerMovement player)
     {
-        if(player.IsGrounded && player.VerticalVelocity <= 0f)
+        player.Abilities.HandleCast(player, canHeal: false, canFireball: true);
+
+        if (player.IsGrounded && player.VerticalVelocity <= 0f)
         {
             player.StateMachine.ChangeState(player.States.Grounded, player);
             return;
@@ -30,6 +31,7 @@ public class FallState : IPlayerState
             player.StateMachine.ChangeState(player.States.Attack, player);
             return;
         }
+
         if (player.JumpBufferTime > 0f && player.CoyoteTimer > 0f)
         {
             player.StateMachine.ChangeState(player.States.Jump, player);

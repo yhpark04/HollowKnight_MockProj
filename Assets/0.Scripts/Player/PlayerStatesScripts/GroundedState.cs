@@ -20,6 +20,8 @@ public class GroundedState : IPlayerState
 
     public void Tick(PlayerMovement player)
     {
+        player.Abilities.HandleCast(player, canHeal: true, canFireball: true);
+
         if(InputManager.AttackWasPressed)
         {
             player.StateMachine.ChangeState(player.States.Attack, player);
@@ -30,6 +32,8 @@ public class GroundedState : IPlayerState
             player.StateMachine.ChangeState(player.States.Dash, player);
             return;
         }
+        
+
         if(player.JumpBufferTime>0f)
         {
             player.StateMachine.ChangeState(player.States.Jump, player);

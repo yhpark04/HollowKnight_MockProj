@@ -17,14 +17,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private AttackHitbox _upHitbox;
     [SerializeField] private AttackHitbox _downHitbox;
 
-    [SerializeField] private GameObject fireballPref;
-    [SerializeField] private Transform firepoint;
+    
 
     private Rigidbody2D _rb;
 
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerStates States { get; private set; }
-    public PlayerAbilities Abilities { get; private set; }
+    public PlayerUnlockAbilities Abilities { get; private set; }
 
     //움직임 변수
     public float HorizontalVelocity { get; set; }
@@ -51,7 +50,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        Abilities = GetComponent<PlayerAbilities>();
+        Abilities = GetComponent<PlayerUnlockAbilities>();
         _isFacingRight = true;
 
         States = new PlayerStates();
@@ -197,8 +196,7 @@ public class PlayerMovement : MonoBehaviour
     public bool CanWallSlide() =>
         Abilities != null && Abilities.HasWallJump && !IsGrounded && IsTouchingWall() && VerticalVelocity <=0f;
 
-    public bool CanHeal() =>
-        Abilities != null && Abilities.HasHeal && IsGrounded && HorizontalVelocity <= 0.01f;
+
     public AttackHitbox GetHitbox(AttackDirection dir)
     {
         switch (dir)

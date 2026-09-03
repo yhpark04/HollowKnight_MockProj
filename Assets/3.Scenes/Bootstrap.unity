@@ -1638,7 +1638,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 105.98743, y: -85.98746}
+  m_AnchoredPosition: {x: 105.987305, y: -85.98743}
   m_SizeDelta: {x: 75.9749, y: 75.9749}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1698228363
@@ -2192,12 +2192,14 @@ GameObject:
   - component: {fileID: 2436921368041875517}
   - component: {fileID: 7387905686569895114}
   - component: {fileID: 7387905686569895115}
-  - component: {fileID: 7387905686569895116}
   - component: {fileID: 7387905686569895117}
   - component: {fileID: 7387905686569895118}
   - component: {fileID: 7387905686569895119}
   - component: {fileID: 7387905686569895120}
   - component: {fileID: 7387905686569895121}
+  - component: {fileID: 7387905686569895123}
+  - component: {fileID: 7387905686569895122}
+  - component: {fileID: 7387905686569895124}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Untagged
@@ -2296,8 +2298,6 @@ MonoBehaviour:
   _sideHitbox: {fileID: 71112508}
   _upHitbox: {fileID: 1611293263}
   _downHitbox: {fileID: 1662294414}
-  fireballPref: {fileID: 8182908104015568024, guid: 1dae75c7af54ab7468e90183977a5fab, type: 3}
-  firepoint: {fileID: 2121856629}
 --- !u!95 &7387905686569895115
 Animator:
   serializedVersion: 7
@@ -2320,22 +2320,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7387905686569895116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4629697868624340268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbf7270d001f7564695e0244a629016f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
-  HasDash: 1
-  HasWallJump: 1
-  HasHeal: 1
-  HasVSSpell: 1
 --- !u!114 &7387905686569895117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2411,6 +2395,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoulDisplay
   _slider: {fileID: 918640890}
+--- !u!114 &7387905686569895122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a026893ecd803c5409955051405b83fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealAbility
+  soulCost: 33
+  HealTime: 1.2
+  healAmount: 1
+--- !u!114 &7387905686569895123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f4a7a2a58bbfa24a99bb00f32287ddf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireballAbility
+  fireballPrefab: {fileID: 8182908104015568024, guid: 1dae75c7af54ab7468e90183977a5fab, type: 3}
+  firepoint: {fileID: 2121856629}
+  soulCost: 33
+--- !u!114 &7387905686569895124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf7270d001f7564695e0244a629016f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUnlockAbilities
+  HasDash: 1
+  HasWallJump: 1
+  HasHeal: 1
+  HasFBSpell: 1
+  _heal: {fileID: 7387905686569895122}
+  _fireball: {fileID: 7387905686569895123}
 --- !u!4 &7447645987451501216
 Transform:
   m_ObjectHideFlags: 0

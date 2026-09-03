@@ -42,8 +42,10 @@ public class JumpState : IPlayerState
 
     public void Tick(PlayerMovement player)
     {
+        player.Abilities.HandleCast(player, canHeal: false, canFireball: true);
+
         // jump cut
-        if(InputManager.JumpWasReleased && player.VerticalVelocity > 0f)
+        if (InputManager.JumpWasReleased && player.VerticalVelocity > 0f)
         {
             player.VerticalVelocity *= player.MoveStats.JumpCutMultiplier;
         }
@@ -73,8 +75,9 @@ public class JumpState : IPlayerState
         if(InputManager.AttackWasPressed)
         {
             player.StateMachine.ChangeState(player.States.Attack, player);
-            
+            return;
         }
+        
     }
 
 }

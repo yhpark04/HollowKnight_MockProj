@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class InputManager : MonoBehaviour
@@ -13,6 +14,7 @@ public class InputManager : MonoBehaviour
 
     public static bool CastIsHeld;
     public static bool CastWasPressed;
+    public static bool CastWasReleased;
 
     private InputAction _moveAction;
     private InputAction _jumpAction;
@@ -46,6 +48,7 @@ public class InputManager : MonoBehaviour
 
         CastWasPressed = _castAction.WasPressedThisFrame();
         CastIsHeld = _castAction.IsPressed();
+        CastWasReleased = _castAction.WasReleasedThisFrame();
        
     }
 
