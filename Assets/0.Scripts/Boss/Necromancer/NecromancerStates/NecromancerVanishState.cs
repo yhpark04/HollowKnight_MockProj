@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class NecromancerVanishState : IBossState
 {
@@ -10,6 +9,7 @@ public class NecromancerVanishState : IBossState
         this.boss = boss;
         _timer = boss.VanishDuration;
 
+        //boss.Animator.SetTrigger("vanishTrigg");
         boss.SetVisible(false);
 
         PositionForAttack();

@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class NecromancerIdleState : IBossState
 {
+    private float _timer;
     private NecromancerBoss boss;
     public void Enter(NecromancerBoss necromancer)
     {
         boss = necromancer;
-        boss.Animator.Play("Idle");
+        boss.Animator.Play("idle");
     }
 
     public void Exit()

@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 public class RoomTransitionManager : MonoBehaviour
 {
     [SerializeField] private ScreenFader screenFader;
+    [SerializeField] private CameraManager camManager;
+
     private bool _isTransitioning;
     private string currentRoom = "";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,6 +39,9 @@ public class RoomTransitionManager : MonoBehaviour
 
         currentRoom = SceneManager.GetActiveScene().name;
         SetupRoom(spawnID);
+        SetupCameraConfiner();
+
+        yield return new WaitForSeconds(.25f);
         yield return screenFader.Fade(1f, 0f, 1f);
 
         _isTransitioning = false;
@@ -60,6 +65,12 @@ public class RoomTransitionManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void SetupCameraConfiner()
+    {
+        CameraConfinerProvider provider = FindFirstObjectByType<CameraConfinerProvider>();
+        camManager.SetConfiner(provider.confiner);
     }
 
 }

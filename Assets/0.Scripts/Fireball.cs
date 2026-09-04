@@ -5,8 +5,19 @@ public class Fireball : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private int damage = 1;
     [SerializeField] private float speed = 7f;
-    
+
+
+    private int direction;
     private bool hasCrashed;
+
+    public void SetDirection(bool turnRight)
+    {
+        direction = turnRight ? 1 : -1;
+
+        Vector3 scale = transform.localScale;
+        scale.x = turnRight ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        transform.localScale = scale;
+    }
 
     private void OnEnable()
     {
@@ -20,7 +31,7 @@ public class Fireball : MonoBehaviour
 
     private void Move()
     {
-        transform.Translate(Vector2.right * Time.deltaTime * speed);
+        transform.Translate(direction * Vector2.right * Time.deltaTime * speed);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

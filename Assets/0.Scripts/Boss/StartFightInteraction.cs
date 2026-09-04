@@ -8,8 +8,9 @@ public class StartFightInteraction : MonoBehaviour
     {
         if(collision.CompareTag("Player"))
         {
-            Debug.Log("player detected");
             encounter.StartEncounter();
+
+            Destroy(gameObject);
         }
     }
 }
