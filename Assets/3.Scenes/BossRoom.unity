@@ -271,6 +271,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundController
   parallaxEffect: 0.5
+--- !u!1 &58564076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 58564077}
+  m_Layer: 0
+  m_Name: BoomerangLeftHigh
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &58564077
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58564076}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -15.6814, y: 2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 471712500}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &116861488
 GameObject:
   m_ObjectHideFlags: 0
@@ -1272,6 +1303,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazards
   contactDamage: 1
+--- !u!1 &471712498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 471712500}
+  - component: {fileID: 471712499}
+  m_Layer: 0
+  m_Name: NecromancerArenaPositions
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &471712499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471712498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f2fc4c576c11b4ca9c63b1b0fa5468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NecromancerArenaPositions
+  DashLeftStart: {fileID: 1447729193}
+  DashRightStart: {fileID: 667543693}
+  BoomerangLeftHigh: {fileID: 58564077}
+  BoomerangLeftLow: {fileID: 1824761867}
+  BoomerangRightHigh: {fileID: 1561523348}
+  BoomerangRightLow: {fileID: 1768941759}
+--- !u!4 &471712500
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471712498}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.3686, y: -17.54407, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1447729193}
+  - {fileID: 667543693}
+  - {fileID: 1824761867}
+  - {fileID: 1768941759}
+  - {fileID: 58564077}
+  - {fileID: 1561523348}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1387,21 +1474,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ca8803ac3c699641a6220ea1a7d24d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NecromancerBoss
-  maxHealth: 5
-  contactDamage: 1
-  playerLayer:
+  _animator: {fileID: 0}
+  _rb: {fileID: 0}
+  _spriteRenderer: {fileID: 0}
+  _arenaPositions: {fileID: 0}
+  _groundCheck: {fileID: 0}
+  _groundLayer:
     serializedVersion: 2
     m_Bits: 0
-  soulAmount: 11
-  startDirection: 1
-  introDuration: 3
+  _groundCheckRadius: 0.2
   vanishDuration: 1
+  _hurtDuration: 0.5
   _dashSpeed: 15
-  _dropSpeed: 20
-  positionForDashLeft: {fileID: 0}
-  positionForDashRight: {fileID: 0}
-  positionForBoomerangHigh: {fileID: 0}
-  positionForBoomerangLow: {fileID: 0}
+  dashDuration: 0.7
+  _dropHeight: 7
+  _dropDelay: 0.4
+  _normalGravityScale: 1
+  _dropGravityScale: 3
+  boomerangSpawnPoint: {fileID: 0}
+  boomerangPrefab: {fileID: 0}
+  _defeatDuration: 1.5
+  _maxHealth: 20
 --- !u!95 &628040794
 Animator:
   serializedVersion: 7
@@ -1522,12 +1615,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 667543692}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.44, y: -20.18, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.071400166, y: -2.635931, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 471712500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &851412311
 GameObject:
@@ -2256,6 +2349,37 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
+--- !u!1 &1084654479
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1084654480}
+  m_Layer: 7
+  m_Name: FloorCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1084654480
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084654479}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.09, y: -1.46, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1114047330}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1114047328
 GameObject:
   m_ObjectHideFlags: 0
@@ -2348,7 +2472,9 @@ Transform:
   m_LocalPosition: {x: -16.83, y: -13.47, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1084654480}
+  - {fileID: 2023791602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1114047331
@@ -2385,21 +2511,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ca8803ac3c699641a6220ea1a7d24d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NecromancerBoss
-  maxHealth: 25
-  contactDamage: 1
-  playerLayer:
+  _animator: {fileID: 1114047331}
+  _rb: {fileID: 1114047333}
+  _spriteRenderer: {fileID: 1114047329}
+  _arenaPositions: {fileID: 471712499}
+  _groundCheck: {fileID: 1084654480}
+  _groundLayer:
     serializedVersion: 2
-    m_Bits: 64
-  soulAmount: 11
-  startDirection: 1
-  introDuration: 3
+    m_Bits: 256
+  _groundCheckRadius: 0.2
   vanishDuration: 1
+  _hurtDuration: 0.5
   _dashSpeed: 15
-  _dropSpeed: 20
-  positionForDashLeft: {fileID: 0}
-  positionForDashRight: {fileID: 0}
-  positionForBoomerangHigh: {fileID: 0}
-  positionForBoomerangLow: {fileID: 0}
+  dashDuration: 0.7
+  _dropHeight: 7
+  _dropDelay: 0.4
+  _normalGravityScale: 1
+  _dropGravityScale: 3
+  boomerangSpawnPoint: {fileID: 2023791602}
+  boomerangPrefab: {fileID: 4812567005071463327, guid: fca7ad6f0125f3a468586469898b45c2, type: 3}
+  _defeatDuration: 1.5
+  _maxHealth: 20
 --- !u!50 &1114047333
 Rigidbody2D:
   serializedVersion: 5
@@ -2794,12 +2926,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1447729192}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.97, y: -20.1, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.601399, y: -2.555931, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 471712500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1448198108
 GameObject:
@@ -2964,6 +3096,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1561523347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1561523348}
+  m_Layer: 0
+  m_Name: BoomerangRightHigh
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1561523348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561523347}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.3086, y: 2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 471712500}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1697835024
 GameObject:
   m_ObjectHideFlags: 0
@@ -3177,7 +3340,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1768941759}
   m_Layer: 0
-  m_Name: BoomerangRight
+  m_Name: BoomerangRightLow
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -3191,12 +3354,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1768941758}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.06, y: -17.51, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.3086, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 471712500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1786723611
 GameObject:
@@ -3313,7 +3476,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1824761867}
   m_Layer: 0
-  m_Name: BoomerangLeft
+  m_Name: BoomerangLeftLow
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -3327,12 +3490,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1824761866}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.05, y: -17.5, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -15.681399, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 471712500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1871493473
 GameObject:
@@ -3360,7 +3523,7 @@ Transform:
   m_GameObject: {fileID: 1871493473}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.5853305, y: -2.9103203, z: -10}
+  m_LocalPosition: {x: -2.6146698, y: 0.89968014, z: -8.26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3673,6 +3836,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundController
   parallaxEffect: 0.6
+--- !u!1 &2023791601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2023791602}
+  m_Layer: 7
+  m_Name: BoomerangSP
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2023791602
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2023791601}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.43, y: -0.17, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1114047330}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2073029514
 GameObject:
   m_ObjectHideFlags: 0
@@ -6880,9 +7074,6 @@ SceneRoots:
   - {fileID: 1114047330}
   - {fileID: 628040796}
   - {fileID: 153755719}
-  - {fileID: 1447729193}
-  - {fileID: 667543693}
-  - {fileID: 1824761867}
-  - {fileID: 1768941759}
   - {fileID: 1739082272}
   - {fileID: 181273224}
+  - {fileID: 471712500}

@@ -12,3 +12,9 @@ public enum NecromancerAttackType
     Drop,
     Boomerang,
 }
+
+public enum BoomerangArc
+{
+    Rising,
+    Falling
+}
