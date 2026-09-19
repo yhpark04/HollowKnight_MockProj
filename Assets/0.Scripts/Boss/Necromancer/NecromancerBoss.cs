@@ -7,6 +7,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     [SerializeField] private Animator _animator;
     [SerializeField] private Rigidbody2D _rb;
     [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField] private float _facingDirection = 1f;
 
     [Header("Arena")]
     [SerializeField] private NecromancerArenaPositions _arenaPositions;
@@ -66,6 +67,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     private void Awake()
     {
         _rb.gravityScale = 0f;
+
         BuildBehaviourTree();
     }
 
@@ -304,7 +306,16 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
 
     public void Flip(float direction)
     {
-        _spriteRenderer.flipX = direction == 1f ? false: true;
+        _facingDirection = Mathf.Sign(direction);
+
+
+        _spriteRenderer.flipX = _facingDirection == 1f ? false: true;
+        Vector3 localPosition = boomerangSpawnPoint.localPosition;
+
+        localPosition.x = Mathf.Abs(localPosition.x) * _facingDirection;
+
+        boomerangSpawnPoint.localPosition = localPosition;
+
     }
     
 }

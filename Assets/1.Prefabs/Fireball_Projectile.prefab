@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3870975008996857747}
   - component: {fileID: 8466341408337166719}
   - component: {fileID: 678473138349274504}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Fireball_Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,4 +193,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireball
   _animator: {fileID: 6213877671797894333}
+  damage: 1
   speed: 13
