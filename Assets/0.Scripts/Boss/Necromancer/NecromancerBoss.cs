@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class NecromancerBoss : MonoBehaviour
+public class NecromancerBoss : MonoBehaviour, IDamageable
 {
     [Header("References")]
     [SerializeField] private Animator _animator;
@@ -18,11 +18,8 @@ public class NecromancerBoss : MonoBehaviour
 
     [Header("Attack")]
     [SerializeField] private float vanishDuration = 0.75f;
-
-    [SerializeField] private float _hurtDuration = 0.5f;
-
     [SerializeField] private float _dashSpeed = 15f;
-    [SerializeField] private float dashDuration = 0.7f;
+    [SerializeField] private float _dashChargeTime = 0.5f;
     
     [SerializeField] private float _dropHeight = 7f;
     [SerializeField] private float _dropDelay = 0.4f;
@@ -31,7 +28,7 @@ public class NecromancerBoss : MonoBehaviour
 
     [SerializeField] private Transform boomerangSpawnPoint;
     [SerializeField] private NecromancerBoomerang boomerangPrefab;
-
+    [SerializeField] private int soulAmount = 11; 
 
     [SerializeField] private float _defeatDuration = 1.5f;
     [SerializeField] private int _maxHealth = 20;
@@ -41,7 +38,8 @@ public class NecromancerBoss : MonoBehaviour
     private bool _defeatStarted;
     public float DefeatDuration => _defeatDuration;
 
-    public bool IsBoomerangActive => boomerangPrefab != null;
+    private NecromancerBoomerang _activateBoomerang;
+    public bool IsBoomerangActive => _activateBoomerang != null;
     
 
     private Node _rootNode;
@@ -51,25 +49,23 @@ public class NecromancerBoss : MonoBehaviour
 
     public Animator Animator => _animator;
     public Rigidbody2D Rigidbody => _rb;
-    public Transform Player => playerTransform;
 
     public float VanishDuration => vanishDuration;
-    public float HurtDuration => _hurtDuration;
     public float DashSpeed => _dashSpeed;
-    public float DashDuration => dashDuration;
+    public float DashChargeTime => _dashChargeTime;
 
     public float DropHeight => _dropHeight;
     public float DropDelay => _dropDelay;
     
 
     public bool IsActive { get; private set; }
-    public bool IsHurt {  get; private set; }
     public bool IsDefeated {  get; private set; }
 
     //public NecromancerAttackType SelectedAttack {  get; set; }
     public NecromancerAttackSelector CurrentAttack { get; set; }
     private void Awake()
     {
+        _rb.gravityScale = 0f;
         BuildBehaviourTree();
     }
 
@@ -89,7 +85,9 @@ public class NecromancerBoss : MonoBehaviour
 
     public void Activate()
     {
+        Debug.Log("Necromancer Boss is activated");
         IsActive = true;
+        SetVisible(true);
     }
 
 
@@ -152,14 +150,17 @@ public class NecromancerBoss : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Vector2 sourcePosition)
     {
         if (IsDefeated)
             return;
 
         _currentHealth -= damage;
-
         _currentHealth = Mathf.Max(0, _currentHealth);
+
+
+        EventBus.Publish(new SoulAddedEvent(soulAmount));
+
         if(_currentHealth <= 0)
         {
             IsDefeated = true;
@@ -168,7 +169,9 @@ public class NecromancerBoss : MonoBehaviour
 
     public void PrepareDash()
     {
-        if(CurrentAttack.StartFromLeft)
+        _rb.gravityScale = 0f;
+
+        if (CurrentAttack.StartFromLeft)
         {
             transform.position = _arenaPositions.DashLeftStart.position;
 
@@ -184,25 +187,32 @@ public class NecromancerBoss : MonoBehaviour
         Flip(dashDirection);
     
     }
+
+    public void StartChargeDash()
+    {
+        StopMovement();
+        _animator.Play("attack");
+    }
     public void StartDash()
     {
-        _animator.Play("Dash");
+        _animator.Play("move");
 
-        _rb.linearVelocity = new Vector2(dashDirection * DashSpeed, 0f);
+        _rb.linearVelocity = new Vector2(dashDirection * _dashSpeed, 0f);
     }
 
     public bool HasReachedDashTarget()
     {
+        
         float targetX = CurrentAttack.StartFromLeft ? _arenaPositions.DashRightStart.position.x : _arenaPositions.DashLeftStart.position.x;
 
-        if (dashDirection < 0f)
+        if (dashDirection > 0f)
             return transform.position.x >= targetX;
-
         return transform.position.x <= targetX;
     }
 
     public void FinishDash()
     {
+        _rb.gravityScale = _normalGravityScale;
         Transform target = CurrentAttack.StartFromLeft ? _arenaPositions.DashRightStart : _arenaPositions.DashLeftStart;
 
         transform.position = new Vector3(target.position.x, transform.position.y, transform.position.z);
@@ -216,7 +226,7 @@ public class NecromancerBoss : MonoBehaviour
         
         Vector3 playerPosition = playerTransform.position;
 
-        transform.position = new Vector3(playerPosition.x, _dropHeight, transform.position.z);
+        transform.position = new Vector3(playerPosition.x, playerPosition.y + _dropHeight, transform.position.z);
     }
     public void StartDrop()
     {
@@ -236,6 +246,7 @@ public class NecromancerBoss : MonoBehaviour
 
     public void PrepareBoomerang()
     {
+        _rb.gravityScale = 0f;
         Transform position;
 
         if(CurrentAttack.StartFromLeft)
@@ -255,13 +266,17 @@ public class NecromancerBoss : MonoBehaviour
     }
     public void ThrowBoomerang()
     {
-        boomerangPrefab = Instantiate(boomerangPrefab, boomerangSpawnPoint.position, Quaternion.identity);
+        _activateBoomerang = Instantiate(boomerangPrefab, boomerangSpawnPoint.position, Quaternion.identity);
 
         float direction = CurrentAttack.StartFromLeft ? 1f : -1f;
         BoomerangArc arc = CurrentAttack.HighPosition ? BoomerangArc.Falling : BoomerangArc.Rising;
 
-        boomerangPrefab.Initialize(this, direction, arc);
+        _activateBoomerang.Initialize(this, direction, arc);
         
+    }
+    public void OnBoomerangFinished()
+    {
+        _activateBoomerang = null;
     }
 
     public void StartDefeat()
@@ -277,10 +292,6 @@ public class NecromancerBoss : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    public void OnBoomerangFinished()
-    {
-        boomerangPrefab = null;
-    }
 
     public void StopMovement()
     {

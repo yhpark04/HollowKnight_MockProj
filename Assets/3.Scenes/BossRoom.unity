@@ -1484,15 +1484,15 @@ MonoBehaviour:
     m_Bits: 0
   _groundCheckRadius: 0.2
   vanishDuration: 1
-  _hurtDuration: 0.5
   _dashSpeed: 15
-  dashDuration: 0.7
+  _dashChargeTime: 0.5
   _dropHeight: 7
   _dropDelay: 0.4
   _normalGravityScale: 1
   _dropGravityScale: 3
   boomerangSpawnPoint: {fileID: 0}
   boomerangPrefab: {fileID: 0}
+  soulAmount: 11
   _defeatDuration: 1.5
   _maxHealth: 20
 --- !u!95 &628040794
@@ -2521,15 +2521,15 @@ MonoBehaviour:
     m_Bits: 256
   _groundCheckRadius: 0.2
   vanishDuration: 1
-  _hurtDuration: 0.5
-  _dashSpeed: 15
-  dashDuration: 0.7
+  _dashSpeed: 20
+  _dashChargeTime: 0.6
   _dropHeight: 7
-  _dropDelay: 0.4
+  _dropDelay: 0.3
   _normalGravityScale: 1
-  _dropGravityScale: 3
+  _dropGravityScale: 5
   boomerangSpawnPoint: {fileID: 2023791602}
   boomerangPrefab: {fileID: 4812567005071463327, guid: fca7ad6f0125f3a468586469898b45c2, type: 3}
+  soulAmount: 11
   _defeatDuration: 1.5
   _maxHealth: 20
 --- !u!50 &1114047333
@@ -2547,7 +2547,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

@@ -12,6 +12,9 @@ public class NecromancerBoomerang : MonoBehaviour
     [Header("Range")]
     [SerializeField] private float _travelDistance = 15f;
 
+    [Header("Damage")]
+    [SerializeField] private int damageAmount = 1;
+
     private float _direction;
     private BoomerangArc _arc;
 
@@ -21,6 +24,7 @@ public class NecromancerBoomerang : MonoBehaviour
     private bool _returning;
     private bool _initialized;
 
+    private IDamageable iDamageable;
     private NecromancerBoss owner;
 
     public void Initialize(NecromancerBoss owner, float direction, BoomerangArc arc) 
@@ -34,6 +38,16 @@ public class NecromancerBoomerang : MonoBehaviour
 
         _returning = false;
         _initialized= true;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        iDamageable = collision.gameObject.GetComponent<IDamageable>();
+        
+        if(iDamageable != null )
+            iDamageable.TakeDamage(damageAmount, transform.position);
+
+        Destroy(gameObject, 0.15f);
     }
 
     //private void Update()

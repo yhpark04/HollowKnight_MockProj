@@ -24,6 +24,7 @@ public class BoomerangNode : Node
             return NodeState.Running;
 
         _thrown = false;
+        boss.OnBoomerangFinished();
 
         return NodeState.Success;
     }
