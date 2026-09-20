@@ -14,7 +14,7 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
     protected Animator _animator;
 
 
-    [SerializeField] protected int soulAmount = 10;
+    [SerializeField] protected int soulAmount = 11;
     public int SoulAmount => soulAmount;
 
     protected virtual void Awake()

@@ -642,7 +642,7 @@ GameObject:
   - component: {fileID: 1646759538}
   - component: {fileID: 1646759537}
   - component: {fileID: 1646759536}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: BoundingBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

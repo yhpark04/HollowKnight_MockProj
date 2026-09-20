@@ -18,7 +18,7 @@ public class NecromancerBossEncounter : MonoBehaviour
         BossB.gameObject.SetActive(false);
     }
 
-    private void StartPhaseTwo()
+    public void StartPhaseTwo()
     {
         _phase = NecromancerPhase.PhaseTwo;
 

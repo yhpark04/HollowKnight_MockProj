@@ -1,15 +1,11 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
+public class NecromancerBoss : EnemyMovement
 {
     [Header("References")]
-    [SerializeField] private Animator _animator;
-    [SerializeField] private Rigidbody2D _rb;
-    [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private float _facingDirection = 1f;
-    [SerializeField] private LayerMask playerLayer;
-    [SerializeField] private int contactDamage = 1;
+    [SerializeField] private Collider2D _collider;
 
     [Header("Arena")]
     [SerializeField] private NecromancerArenaPositions _arenaPositions;
@@ -25,24 +21,19 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
     [SerializeField] private float _dashSpeed = 15f;
     [SerializeField] private float _dashChargeTime = 0.5f;
     
-    [SerializeField] private float _dropHeight = 7f;
+    [SerializeField] private float _dropHeight = -11.6f;
     [SerializeField] private float _dropDelay = 0.4f;
-    [SerializeField] private float _normalGravityScale = 1f;
     [SerializeField] private float _dropGravityScale = 3f;
 
     [SerializeField] private Transform boomerangSpawnPoint;
     [SerializeField] private NecromancerBoomerang boomerangPrefab;
-    [SerializeField] private int soulAmount = 11; 
 
     [SerializeField] private float _defeatDuration = 1.2f;
-    [SerializeField] private int _maxHealth = 20;
-    private int _currentHealth;
 
     public float DefeatDuration => _defeatDuration;
 
     private NecromancerBoomerang _activateBoomerang;
     public bool IsBoomerangActive => _activateBoomerang != null;
-    
 
     private Node _rootNode;
     private Transform playerTransform;
@@ -51,6 +42,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
 
     public Animator Animator => _animator;
     public Rigidbody2D Rigidbody => _rb;
+    public Collider2D Collider => _collider;
 
     public float PrepareVanishDuration => prepareVanishDuration;
     public float VanishDuration => vanishDuration;
@@ -67,18 +59,20 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
 
     public NecromancerAttackSelector CurrentAttack { get; set; }
 
-    public int SoulAmount => SoulAmount;
 
-    private void Awake()
+    protected override void Awake()
     {
-        _rb.gravityScale = 0f;
+        base.Awake();
+        _collider.enabled = false;
+
+        StopMovement();
 
         BuildBehaviourTree();
     }
 
-    private void Start()
+    protected override void Start()
     {
-        _currentHealth = _maxHealth;
+        base.Start();
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
@@ -94,6 +88,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
     {
         Debug.Log("Necromancer Boss is activated");
         IsActive = true;
+        _collider.enabled = true;
         SetVisible(true);
     }
 
@@ -104,7 +99,8 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
             new List<Node>
             {
                 CreateDefeatBranch(),
-                CreateCombatBranch()
+                IsActiveBranch(),
+                //CreateCombatBranch()
             });
     }
 
@@ -118,7 +114,17 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
             });
     }
 
-    private Node CreateCombatBranch()
+    private Node IsActiveBranch()
+    {
+        return new Sequence(
+            new List<Node>
+            {
+                CreatePhase1Branch(),
+                CreatePhase2Branch(),
+            });
+    }
+
+    private Node CreatePhase1Branch()
     {
         Node combatLoop = new Repeater(new Sequence(
             new List<Node>
@@ -136,9 +142,27 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
             });
     }
 
+    private Node CreatePhase2Branch()
+    {
+        Node combatLoop = new Repeater(new Sequence(
+            new List<Node>
+            {
+                new SelectAttackNode(this),
+                //new CoordinatorNode(this), (TODO)
+                new ExecuteAttackNode(this)
+            }));
+
+        return new Sequence(
+            new List<Node>
+            {
+                new WaitForActivationNode(this),
+                combatLoop
+            });
+    }
+
     public void SetVisible(bool visible)
     {
-        _spriteRenderer.enabled = visible;
+        _sr.enabled = visible;
     }
 
     public void PrepareAttackPosition()
@@ -157,16 +181,16 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
         }
     }
 
-    public void TakeDamage(int damage, Vector2 sourcePosition)
+    public override void TakeDamage(int damage, Vector2 sourcePosition)
     {
         if (IsDefeated)
             return;
 
-        _currentHealth -= damage;
-        _currentHealth = Mathf.Max(0, _currentHealth);
+        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth);
         EventBus.Publish(new SoulAddedEvent(soulAmount));
 
-        if(_currentHealth <= 0)
+        if(currentHealth <= 0)
         {
             IsDefeated = true;
             return;
@@ -179,13 +203,12 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
     public void PrepareVanish()
     {
         StopMovement();
-        _rb.gravityScale = 0f;
         _animator.Play("vanish");
     }
 
     public void PrepareDash()
     {
-        _rb.gravityScale = 0f;
+        StopMovement();
 
         if (CurrentAttack.StartFromLeft)
         {
@@ -228,7 +251,6 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
 
     public void FinishDash()
     {
-        _rb.gravityScale = _normalGravityScale;
         Transform target = CurrentAttack.StartFromLeft ? _arenaPositions.DashRightStart : _arenaPositions.DashLeftStart;
 
         transform.position = new Vector3(target.position.x, transform.position.y, transform.position.z);
@@ -237,12 +259,11 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
 
     public void PrepareDrop()
     {
-        _rb.linearVelocity = Vector2.zero;
-        _rb.gravityScale = 0f;
+        StopMovement();
         
         Vector3 playerPosition = playerTransform.position;
 
-        transform.position = new Vector3(playerPosition.x, playerPosition.y + _dropHeight, transform.position.z);
+        transform.position = new Vector3(playerPosition.x, _dropHeight, transform.position.z);
     }
     public void StartDrop()
     {
@@ -250,19 +271,19 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
     }
     public void ExecuteDrop()
     {
+
         _animator.Play("Drop");
         _rb.gravityScale = _dropGravityScale;
     }
     public void FinishDrop()
     {
-        _rb.linearVelocity = Vector2.zero;
-        _rb.gravityScale = _normalGravityScale;
+        StopMovement();
     }
 
 
     public void PrepareBoomerang()
     {
-        _rb.gravityScale = 0f;
+        StopMovement();
         Transform position;
 
         if(CurrentAttack.StartFromLeft)
@@ -315,6 +336,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
     public void StopMovement()
     {
         _rb.linearVelocity = Vector2.zero;
+        _rb.gravityScale = 0f;
     }
     public bool IsGrounded()
     {
@@ -326,7 +348,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
         _facingDirection = Mathf.Sign(direction);
 
 
-        _spriteRenderer.flipX = _facingDirection == 1f ? false: true;
+        _sr.flipX = _facingDirection == 1f ? false: true;
         Vector3 localPosition = boomerangSpawnPoint.localPosition;
 
         localPosition.x = Mathf.Abs(localPosition.x) * _facingDirection;
@@ -335,19 +357,4 @@ public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
 
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        CheckContactDamage(collision.gameObject);
-    }
-
-    private void CheckContactDamage(GameObject target)
-    {
-        if (((1 << target.layer) & playerLayer) != 0 || target.CompareTag("Player"))
-        {
-            if (target.transform.root.TryGetComponent<IDamageable>(out var playerDamageable))
-            {
-                playerDamageable.TakeDamage(contactDamage, transform.position);
-            }
-        }
-    }
 }

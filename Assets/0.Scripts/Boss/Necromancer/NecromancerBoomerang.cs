@@ -69,7 +69,7 @@ public class NecromancerBoomerang : MonoBehaviour
                 _returning = true;
             }
         }
-        else
+        else // returning
         {
             _progress -= speed * Time.deltaTime;
             _progress = Mathf.Max(_progress, 0f);
