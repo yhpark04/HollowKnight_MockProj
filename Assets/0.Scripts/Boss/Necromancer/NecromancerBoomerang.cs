@@ -23,7 +23,6 @@ public class NecromancerBoomerang : MonoBehaviour
     private bool _returning;
     private bool _initialized;
 
-    private IDamageable iDamageable;
 
     public void Initialize(NecromancerBoss owner, float direction, BoomerangArc arc) 
     {
@@ -49,13 +48,12 @@ public class NecromancerBoomerang : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log($"Collided with: {collision.gameObject.name}");
-        iDamageable = collision.gameObject.GetComponent<IDamageable>();
-        
-        if(iDamageable != null )
-            iDamageable.TakeDamage(damageAmount, transform.position);
+        if (!collision.CompareTag("Player")) return;
 
-        Destroy(gameObject, 0.15f);
+        if (collision.transform.root.TryGetComponent<IDamageable>(out var playerDamageable))
+        {
+            playerDamageable.TakeDamage(damageAmount, transform.position);
+        }
     }
     private void UpdateProgress()
     {

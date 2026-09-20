@@ -1477,12 +1477,18 @@ MonoBehaviour:
   _animator: {fileID: 0}
   _rb: {fileID: 0}
   _spriteRenderer: {fileID: 0}
+  _facingDirection: 1
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  contactDamage: 1
   _arenaPositions: {fileID: 0}
   _groundCheck: {fileID: 0}
   _groundLayer:
     serializedVersion: 2
     m_Bits: 0
   _groundCheckRadius: 0.2
+  prepareVanishDuration: 0.5
   vanishDuration: 1
   _dashSpeed: 15
   _dashChargeTime: 0.5
@@ -2514,12 +2520,18 @@ MonoBehaviour:
   _animator: {fileID: 1114047331}
   _rb: {fileID: 1114047333}
   _spriteRenderer: {fileID: 1114047329}
+  _facingDirection: 1
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  contactDamage: 1
   _arenaPositions: {fileID: 471712499}
   _groundCheck: {fileID: 1084654480}
   _groundLayer:
     serializedVersion: 2
     m_Bits: 256
   _groundCheckRadius: 0.2
+  prepareVanishDuration: 0.3
   vanishDuration: 1
   _dashSpeed: 20
   _dashChargeTime: 0.6
@@ -2530,8 +2542,8 @@ MonoBehaviour:
   boomerangSpawnPoint: {fileID: 2023791602}
   boomerangPrefab: {fileID: 4812567005071463327, guid: fca7ad6f0125f3a468586469898b45c2, type: 3}
   soulAmount: 11
-  _defeatDuration: 1.5
-  _maxHealth: 20
+  _defeatDuration: 1.2
+  _maxHealth: 10
 --- !u!50 &1114047333
 Rigidbody2D:
   serializedVersion: 5

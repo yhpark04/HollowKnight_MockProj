@@ -1,13 +1,15 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class NecromancerBoss : MonoBehaviour, IDamageable
+public class NecromancerBoss : MonoBehaviour, IDamageable, ISoulSource
 {
     [Header("References")]
     [SerializeField] private Animator _animator;
     [SerializeField] private Rigidbody2D _rb;
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private float _facingDirection = 1f;
+    [SerializeField] private LayerMask playerLayer;
+    [SerializeField] private int contactDamage = 1;
 
     [Header("Arena")]
     [SerializeField] private NecromancerArenaPositions _arenaPositions;
@@ -18,6 +20,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     [SerializeField] private float _groundCheckRadius = 0.2f;
 
     [Header("Attack")]
+    [SerializeField] private float prepareVanishDuration = 0.3f;
     [SerializeField] private float vanishDuration = 0.75f;
     [SerializeField] private float _dashSpeed = 15f;
     [SerializeField] private float _dashChargeTime = 0.5f;
@@ -31,12 +34,10 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     [SerializeField] private NecromancerBoomerang boomerangPrefab;
     [SerializeField] private int soulAmount = 11; 
 
-    [SerializeField] private float _defeatDuration = 1.5f;
+    [SerializeField] private float _defeatDuration = 1.2f;
     [SerializeField] private int _maxHealth = 20;
     private int _currentHealth;
 
-    private float _defeatTimer;
-    private bool _defeatStarted;
     public float DefeatDuration => _defeatDuration;
 
     private NecromancerBoomerang _activateBoomerang;
@@ -51,6 +52,7 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     public Animator Animator => _animator;
     public Rigidbody2D Rigidbody => _rb;
 
+    public float PrepareVanishDuration => prepareVanishDuration;
     public float VanishDuration => vanishDuration;
     public float DashSpeed => _dashSpeed;
     public float DashChargeTime => _dashChargeTime;
@@ -62,8 +64,11 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     public bool IsActive { get; private set; }
     public bool IsDefeated {  get; private set; }
 
-    //public NecromancerAttackType SelectedAttack {  get; set; }
+
     public NecromancerAttackSelector CurrentAttack { get; set; }
+
+    public int SoulAmount => SoulAmount;
+
     private void Awake()
     {
         _rb.gravityScale = 0f;
@@ -159,14 +164,23 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
 
         _currentHealth -= damage;
         _currentHealth = Mathf.Max(0, _currentHealth);
-
-
         EventBus.Publish(new SoulAddedEvent(soulAmount));
 
         if(_currentHealth <= 0)
         {
             IsDefeated = true;
+            return;
         }
+        
+        _animator.Play("hurt");
+
+    }
+
+    public void PrepareVanish()
+    {
+        StopMovement();
+        _rb.gravityScale = 0f;
+        _animator.Play("vanish");
     }
 
     public void PrepareDash()
@@ -268,6 +282,9 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
     }
     public void ThrowBoomerang()
     {
+        _animator.Play("chargeAttack");
+        
+
         _activateBoomerang = Instantiate(boomerangPrefab, boomerangSpawnPoint.position, Quaternion.identity);
 
         float direction = CurrentAttack.StartFromLeft ? 1f : -1f;
@@ -317,5 +334,20 @@ public class NecromancerBoss : MonoBehaviour, IDamageable
         boomerangSpawnPoint.localPosition = localPosition;
 
     }
-    
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        CheckContactDamage(collision.gameObject);
+    }
+
+    private void CheckContactDamage(GameObject target)
+    {
+        if (((1 << target.layer) & playerLayer) != 0 || target.CompareTag("Player"))
+        {
+            if (target.transform.root.TryGetComponent<IDamageable>(out var playerDamageable))
+            {
+                playerDamageable.TakeDamage(contactDamage, transform.position);
+            }
+        }
+    }
 }
