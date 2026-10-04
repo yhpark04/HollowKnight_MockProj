@@ -9,7 +9,7 @@ public class RoomTransitionManager : MonoBehaviour
 
     private bool _isTransitioning;
     private string currentRoom = "";
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
         EnterRoom("", "");

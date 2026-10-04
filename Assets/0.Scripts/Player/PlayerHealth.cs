@@ -60,4 +60,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         //OnHealthUpdate?.Invoke(_currentHealth, _maxHealth);
         EventBus.Publish(new HealthUpdateEvent(_currentHealth, _maxHealth));
     }
+
+    public void SetToMaxHealth()
+    {
+        _currentHealth = _maxHealth;
+
+        EventBus.Publish(new HealthUpdateEvent(_currentHealth, _maxHealth));
+    }
 }

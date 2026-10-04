@@ -411,6 +411,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 372813629}
   m_CullTransparentMesh: 1
+--- !u!1 &446347562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 446347564}
+  - component: {fileID: 446347563}
+  m_Layer: 0
+  m_Name: CheckpointManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &446347563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446347562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c6c7f68aa114af4890362d3d31f0247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
+--- !u!4 &446347564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446347562}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.53594, y: -3.11045, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &474900723
 GameObject:
   m_ObjectHideFlags: 0
@@ -544,7 +588,7 @@ Transform:
   m_GameObject: {fileID: 474900723}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -17.15621, y: 0.88830996, z: -10}
+  m_LocalPosition: {x: 4.4437904, y: -2.4116898, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6657,7 +6701,7 @@ Transform:
   m_GameObject: {fileID: 1793760887}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -17.15621, y: 0.88830996, z: -10}
+  m_LocalPosition: {x: 4.4437904, y: -2.4116898, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7104,11 +7148,13 @@ GameObject:
   - component: {fileID: 7387905686569895117}
   - component: {fileID: 7387905686569895118}
   - component: {fileID: 7387905686569895119}
+  - component: {fileID: 7387905686569895125}
   - component: {fileID: 7387905686569895120}
   - component: {fileID: 7387905686569895121}
   - component: {fileID: 7387905686569895123}
   - component: {fileID: 7387905686569895122}
   - component: {fileID: 7387905686569895124}
+  - component: {fileID: 7387905686569895126}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Untagged
@@ -7178,7 +7224,7 @@ Transform:
   m_GameObject: {fileID: 4629697868624340268}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.6, y: -3.9, z: 0}
+  m_LocalPosition: {x: 14, y: -7.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7354,6 +7400,34 @@ MonoBehaviour:
   HasFBSpell: 1
   _heal: {fileID: 7387905686569895122}
   _fireball: {fileID: 7387905686569895123}
+--- !u!114 &7387905686569895125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 457a16ff83a654544ab383de6f12bb5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoney
+  coin: 0
+--- !u!114 &7387905686569895126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f33d7148a5d06d4fad09103119b3157, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathManager
+  _playerHealth: {fileID: 7387905686569895118}
+  _playerMoney: {fileID: 7387905686569895125}
+  _playerSoul: {fileID: 7387905686569895120}
 --- !u!4 &7447645987451501216
 Transform:
   m_ObjectHideFlags: 0
@@ -7435,6 +7509,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 948607188}
+  - {fileID: 446347564}
   - {fileID: 130148988}
   - {fileID: 2071015625}
   - {fileID: 2079086538}

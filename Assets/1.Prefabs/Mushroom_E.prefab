@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 8500941713549316680}
   - component: {fileID: 5120797328886407283}
   - component: {fileID: 2704245110617113715}
+  - component: {fileID: 6689425401080461458}
   m_Layer: 7
   m_Name: Mushroom_E
   m_TagString: Untagged
@@ -302,7 +303,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   damageParticles: {fileID: 1949545160780939373, guid: a6c2db0bfe30f8c428960a3f361d6cb5, type: 3}
+  coinDropper: {fileID: 6689425401080461458}
   soulAmount: 11
+  coinAmount: 10
   patrolSpeed: 3
   chaseSpeed: 5
   startDirection: -1
@@ -316,6 +319,19 @@ MonoBehaviour:
     m_Bits: 256
   wallCheckDistance: 0.2
   ledgeCheckDistance: 0.6
+--- !u!114 &6689425401080461458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6030320003830361159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c049d8b3ecd9dcc4fa89207a0c89df72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinDropper
+  coinPrefab: {fileID: 1584336566366943291, guid: ea98cc25dbbd1554386ad4dd0b8aa398, type: 3}
 --- !u!1 &8208295129067488792
 GameObject:
   m_ObjectHideFlags: 0

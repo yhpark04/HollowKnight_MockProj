@@ -3,7 +3,10 @@ using UnityEngine;
 
 public class HedgeHogAI : EnemyMovement
 {
+    // 만약에 waypoint 가 2개이면 flip 해서 이동하자
+
     [SerializeField] private float moveSpeed;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     public GameObject[] wayPoints;
 
     int nextWaypoint = 1;
@@ -12,7 +15,27 @@ public class HedgeHogAI : EnemyMovement
     void Update()
     {
         if (currentHealth <= 0 || wayPoints.Length == 0) return;
-        Move();
+        if (wayPoints.Length == 2)
+        {
+            MoveBackandForth();
+        }
+        else
+        {
+            Move();
+        }
+        
+    }
+
+    void MoveBackandForth()
+    {
+        distToPoint = Vector2.Distance(transform.position, wayPoints[nextWaypoint].transform.position);
+
+        transform.position = Vector2.MoveTowards(transform.position, wayPoints[nextWaypoint].transform.position, moveSpeed * Time.deltaTime);
+        if (distToPoint < 0.2f)
+        {
+            Flip();
+        }
+
     }
 
     void Move()
@@ -27,6 +50,10 @@ public class HedgeHogAI : EnemyMovement
         }
     }
 
+    void Flip()
+    {
+        
+    }
     void TakeTurn()
     {
         Vector3 currRot = transform.eulerAngles;

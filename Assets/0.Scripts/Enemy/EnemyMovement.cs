@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
+public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource, ICoinSource
 {
     [Header("Base Settings")]
     [SerializeField] protected int maxHealth = 5;
@@ -8,6 +8,7 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
     [SerializeField] protected LayerMask playerLayer;
 
     [SerializeField] protected ParticleSystem damageParticles;
+    [SerializeField] protected CoinDropper coinDropper;
 
     protected int currentHealth;
     protected ParticleSystem damageParticlesInstance;
@@ -18,7 +19,10 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
 
 
     [SerializeField] protected int soulAmount = 11;
+    [SerializeField] protected int coinAmount = 10;
     public int SoulAmount => soulAmount;
+
+    public int CoinAmount => coinAmount;
 
     protected virtual void Awake()
     {
@@ -53,7 +57,9 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
     {
         if (_rb != null) _rb.linearVelocity = Vector2.zero;
         if (_animator != null) _animator.SetTrigger("deadTrigg");
-        
+
+        coinDropper.DropCoins(coinAmount);
+
         GetComponent<Collider2D>().enabled = false;
         Destroy(gameObject, 1f);
     }

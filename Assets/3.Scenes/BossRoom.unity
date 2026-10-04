@@ -1436,6 +1436,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  damageParticles: {fileID: 0}
   soulAmount: 11
   _facingDirection: 1
   _collider: {fileID: 464941922}
@@ -2618,6 +2619,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  damageParticles: {fileID: 1949545160780939373, guid: a6c2db0bfe30f8c428960a3f361d6cb5, type: 3}
   soulAmount: 11
   _facingDirection: 1
   _collider: {fileID: 1114047334}

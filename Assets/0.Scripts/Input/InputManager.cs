@@ -16,11 +16,14 @@ public class InputManager : MonoBehaviour
     public static bool CastWasPressed;
     public static bool CastWasReleased;
 
+    public static bool InteractWasPressed;
+
     private InputAction _moveAction;
     private InputAction _jumpAction;
     private InputAction _dashAction;
     private InputAction _attackAction;
     private InputAction _castAction;
+    private InputAction _interactAction;
 
     private void Awake()
     {
@@ -31,6 +34,8 @@ public class InputManager : MonoBehaviour
         _dashAction = PlayerInput.actions["Dash"];
         _attackAction = PlayerInput.actions["Attack"];
         _castAction = PlayerInput.actions["Cast"];
+
+        _interactAction = PlayerInput.actions["Interact"];
 
     }
 
@@ -49,6 +54,8 @@ public class InputManager : MonoBehaviour
         CastWasPressed = _castAction.WasPressedThisFrame();
         CastIsHeld = _castAction.IsPressed();
         CastWasReleased = _castAction.WasReleasedThisFrame();
+
+        InteractWasPressed = _interactAction.WasPressedThisFrame();
        
     }
 

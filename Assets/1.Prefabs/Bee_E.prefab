@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 858768098922569968}
   - component: {fileID: 200893968722566675}
   - component: {fileID: 6279390899224017652}
+  - component: {fileID: 8203330815667694863}
   m_Layer: 7
   m_Name: Bee_E
   m_TagString: Untagged
@@ -234,7 +235,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   damageParticles: {fileID: 1949545160780939373, guid: a6c2db0bfe30f8c428960a3f361d6cb5, type: 3}
+  coinDropper: {fileID: 8203330815667694863}
   soulAmount: 11
+  coinAmount: 10
   detectionDistance: 8
   hoverDistance: 4
   hoverSpeed: 4
@@ -302,6 +305,19 @@ CapsuleCollider2D:
   m_Offset: {x: 0.06314803, y: 0.010523909}
   m_Size: {x: 0.82253706, y: 0.5615257}
   m_Direction: 1
+--- !u!114 &8203330815667694863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4690801746798601756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c049d8b3ecd9dcc4fa89207a0c89df72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinDropper
+  coinPrefab: {fileID: 1584336566366943291, guid: ea98cc25dbbd1554386ad4dd0b8aa398, type: 3}
 --- !u!1 &7941622634943373092
 GameObject:
   m_ObjectHideFlags: 0

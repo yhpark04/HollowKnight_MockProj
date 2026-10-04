@@ -17,13 +17,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private AttackHitbox _upHitbox;
     [SerializeField] private AttackHitbox _downHitbox;
 
-    
-
     private Rigidbody2D _rb;
 
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerStates States { get; private set; }
     public PlayerUnlockAbilities Abilities { get; private set; }
+
+    private IInteractable _currentInteractable;
 
     //움직임 변수
     public float HorizontalVelocity { get; set; }
@@ -67,6 +67,11 @@ public class PlayerMovement : MonoBehaviour
         // 입력/조건은 update에서, 실제 움직임/물리 행동은 FixedUpdate 구분
         StateMachine.Tick(this);
 
+        if(InputManager.InteractWasPressed)
+        {
+            _currentInteractable?.Interact();
+        }
+
     }
 
     private void FixedUpdate()
@@ -86,6 +91,29 @@ public class PlayerMovement : MonoBehaviour
 
         //Debug.Log($"6. Rigidbody velocity: {HorizontalVelocity}, {VerticalVelocity}");
     }
+
+    #region Interaction
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        IInteractable interactable = collision.GetComponent<IInteractable>();
+
+        if (interactable != null)
+        {
+            _currentInteractable = interactable;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        IInteractable interactable = collision.GetComponent<IInteractable>();
+
+        if(interactable == _currentInteractable)
+        {
+            _currentInteractable = null;
+        }
+    }
+
+    #endregion
 
     #region State Helpers
 

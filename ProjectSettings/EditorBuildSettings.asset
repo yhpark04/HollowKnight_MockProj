@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/3.Scenes/RoomA.unity
     guid: b9cc9f1823c9fab4b984539fb71eeb4a
+  - enabled: 1
+    path: Assets/3.Scenes/StartingRoom.unity
+    guid: 8cdb75ab157fea14eb9c1a6c72e080bf
+  - enabled: 1
+    path: Assets/3.Scenes/StartingRoom2.unity
+    guid: 4650c0cdee65ce944bf3683728873471
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: de9724117a7fea5418a973bb77ec87dd, type: 3}
   m_UseUCBPForAssetBundles: 0
