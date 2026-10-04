@@ -20,7 +20,7 @@ public class NecromancerBoomerang : MonoBehaviour
 
     private Vector3 _startPosition;
 
-    private bool _returning;
+    //private bool _returning;
     private bool _initialized;
 
 
@@ -33,7 +33,7 @@ public class NecromancerBoomerang : MonoBehaviour
         _startPosition = transform.position;
 
         _progress = 0f;
-        _returning = false;
+        //_returning = false;
         _initialized= true;
     }
 
@@ -59,26 +59,34 @@ public class NecromancerBoomerang : MonoBehaviour
     {
         float speed = _travelSpeed / _travelDistance;
 
-        if(!_returning)
-        {
-            _progress += speed * Time.deltaTime;
-            _progress = Mathf.Min(_progress, 1f);
+        _progress += speed * Time.deltaTime;
+        _progress = Mathf.Min(_progress, 1f);
 
-            if(_progress >= 1f)
-            {
-                _returning = true;
-            }
-        }
-        else // returning
+        if(_progress >= 1f)
         {
-            _progress -= speed * Time.deltaTime;
-            _progress = Mathf.Max(_progress, 0f);
-
-            if(_progress <= 0f)
-            {
-                Finish();
-            }
+            Finish();
         }
+
+        //if(!_returning)
+        //{
+        //    _progress += speed * Time.deltaTime;
+        //    _progress = Mathf.Min(_progress, 1f);
+
+        //    if(_progress >= 1f)
+        //    {
+        //        _returning = true;
+        //    }
+        //}
+        //else // returning
+        //{
+        //    _progress -= speed * Time.deltaTime;
+        //    _progress = Mathf.Max(_progress, 0f);
+
+        //    if(_progress <= 0f)
+        //    {
+        //        Finish();
+        //    }
+        //}
     }
 
     private void UpdatePosition()

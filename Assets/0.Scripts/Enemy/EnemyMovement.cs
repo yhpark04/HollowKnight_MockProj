@@ -7,7 +7,10 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
     [SerializeField] protected int contactDamage = 1;
     [SerializeField] protected LayerMask playerLayer;
 
+    [SerializeField] protected ParticleSystem damageParticles;
+
     protected int currentHealth;
+    protected ParticleSystem damageParticlesInstance;
 
     protected Rigidbody2D _rb;
     protected SpriteRenderer _sr;
@@ -34,6 +37,8 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
 
         currentHealth -= amount;
         currentHealth = Mathf.Max(currentHealth, 0);
+
+        SpawnDamageParticles(sourcePosition);
 
         EventBus.Publish(new SoulAddedEvent(soulAmount));
 
@@ -69,6 +74,12 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource
                 playerDamageable.TakeDamage(contactDamage, transform.position);
             }
         }
+    }
+
+    protected void SpawnDamageParticles(Vector2 attackDirection)
+    {
+        Quaternion spawnRotation = Quaternion.FromToRotation(Vector2.right, attackDirection);
+        damageParticlesInstance = Instantiate(damageParticles, transform.position, spawnRotation);
     }
 
 }

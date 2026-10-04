@@ -5,6 +5,7 @@ public class Fireball : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private int damage = 1;
     [SerializeField] private float speed = 7f;
+    [SerializeField] private LayerMask hittableLayer;
 
 
     private int direction;
@@ -35,6 +36,9 @@ public class Fireball : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (((1 << collision.gameObject.layer) & hittableLayer) == 0)
+            return;
+
         hasCrashed = true;
         _animator.SetTrigger("hitWallTrigg");
 

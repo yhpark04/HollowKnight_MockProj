@@ -195,3 +195,6 @@ MonoBehaviour:
   _animator: {fileID: 6213877671797894333}
   damage: 1
   speed: 13
+  hittableLayer:
+    serializedVersion: 2
+    m_Bits: 384
