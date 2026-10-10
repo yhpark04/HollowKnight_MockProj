@@ -15,7 +15,7 @@ TagManager:
   - Enemy
   - Ground
   - Hazard
-  - 
+  - OnlyCollWithPlayer
   - NoCollWithPlayer
   - EnemyProjectile
   - Environment

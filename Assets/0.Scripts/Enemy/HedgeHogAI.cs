@@ -6,11 +6,12 @@ public class HedgeHogAI : EnemyMovement
     // 만약에 waypoint 가 2개이면 flip 해서 이동하자
 
     [SerializeField] private float moveSpeed;
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private int currentDirection = 1; // facing right
     public GameObject[] wayPoints;
 
     int nextWaypoint = 1;
     float distToPoint;
+
 
     void Update()
     {
@@ -52,7 +53,18 @@ public class HedgeHogAI : EnemyMovement
 
     void Flip()
     {
-        
+        if(currentDirection == 1)
+        {
+            _sr.flipX = true;
+            currentDirection = -1;
+        }
+        else
+        {
+            _sr.flipX = false;
+            currentDirection = 1;
+        }
+
+        ChooseNextWaypoint();
     }
     void TakeTurn()
     {

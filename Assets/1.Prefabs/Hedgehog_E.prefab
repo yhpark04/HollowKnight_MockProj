@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 1951584663743318596}
   - component: {fileID: 3501427570276604578}
   - component: {fileID: 6152743698665326665}
-  - component: {fileID: 1471906892627379744}
   - component: {fileID: 7877206960781926313}
+  - component: {fileID: 1471906892627379744}
   m_Layer: 7
   m_Name: Hedgehog_E
   m_TagString: Untagged
@@ -184,13 +184,29 @@ MonoBehaviour:
   damageParticles: {fileID: 1949545160780939373, guid: a6c2db0bfe30f8c428960a3f361d6cb5, type: 3}
   coinDropper: {fileID: 7877206960781926313}
   soulAmount: 6
-  coinAmount: 5
+  coinAmount: 3
   moveSpeed: 2.5
+  currentDirection: 1
   wayPoints:
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+--- !u!114 &7877206960781926313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477184936059089075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c049d8b3ecd9dcc4fa89207a0c89df72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinDropper
+  coinPrefab1: {fileID: 1584336566366943291, guid: ea98cc25dbbd1554386ad4dd0b8aa398, type: 3}
+  coinPrefab5: {fileID: 1584336566366943291, guid: 90845bdd8529c1a4db84835963c8b258, type: 3}
+  spawnHeight: 0.5
+  horizontalForce: 2
+  verticalForce: 4
 --- !u!50 &1471906892627379744
 Rigidbody2D:
   serializedVersion: 5
@@ -218,16 +234,3 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &7877206960781926313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 477184936059089075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c049d8b3ecd9dcc4fa89207a0c89df72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CoinDropper
-  coinPrefab: {fileID: 1584336566366943291, guid: ea98cc25dbbd1554386ad4dd0b8aa398, type: 3}

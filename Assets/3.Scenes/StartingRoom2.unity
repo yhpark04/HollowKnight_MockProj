@@ -318,7 +318,7 @@ GameObject:
   - component: {fileID: 202781263}
   - component: {fileID: 202781262}
   - component: {fileID: 202781264}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SceneChanger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -510,7 +510,7 @@ GameObject:
   - component: {fileID: 290557357}
   - component: {fileID: 290557356}
   - component: {fileID: 290557355}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SceneChanger(1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -910,12 +910,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -12.093363, y: 13.87526}
+    - - {x: -12.02804, y: 3.8811731}
       - {x: -12.001889, y: -8.083359}
-      - {x: 25.736132, y: -8.002482}
+      - {x: 25.474848, y: -8.002482}
       - {x: 25.527094, y: 3.870858}
-      - {x: 7.2599854, y: 3.9345012}
-      - {x: 7.206244, y: 13.757669}
   m_UseDelaunayMesh: 1
 --- !u!1 &1003864408
 GameObject:
@@ -1429,10 +1427,6 @@ PrefabInstance:
     - target: {fileID: 5922368622060689041, guid: b805350da94d1fc4e90578993a9b2f2c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6152743698665326665, guid: b805350da94d1fc4e90578993a9b2f2c, type: 3}
-      propertyPath: wayPoints.Array.size
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6152743698665326665, guid: b805350da94d1fc4e90578993a9b2f2c, type: 3}
       propertyPath: 'wayPoints.Array.data[0]'
