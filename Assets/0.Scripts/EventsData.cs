@@ -1,6 +1,3 @@
-using JetBrains.Annotations;
-using UnityEngine;
-
 public struct HealthUpdateEvent
 {
     public int CurrentHealth;
@@ -30,6 +27,15 @@ public struct SoulUpdateEvent
     {
         CurrentSoul = currentSoul;
         MaxSoul = maxSoul;
+    }
+}
+
+public struct CoinUpdateEvent
+{
+    public int CurrentCoin;
+    public CoinUpdateEvent(int currentCoin)
+    {
+        CurrentCoin = currentCoin;
     }
 }
 

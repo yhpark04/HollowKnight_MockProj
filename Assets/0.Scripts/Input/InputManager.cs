@@ -17,6 +17,7 @@ public class InputManager : MonoBehaviour
     public static bool CastWasReleased;
 
     public static bool InteractWasPressed;
+    public static bool MapIsHeld;
 
     private InputAction _moveAction;
     private InputAction _jumpAction;
@@ -24,6 +25,7 @@ public class InputManager : MonoBehaviour
     private InputAction _attackAction;
     private InputAction _castAction;
     private InputAction _interactAction;
+    private InputAction _mapAction;
 
     private void Awake()
     {
@@ -36,6 +38,7 @@ public class InputManager : MonoBehaviour
         _castAction = PlayerInput.actions["Cast"];
 
         _interactAction = PlayerInput.actions["Interact"];
+        _mapAction = PlayerInput.actions["OpenMap"];
 
     }
 
@@ -56,6 +59,8 @@ public class InputManager : MonoBehaviour
         CastWasReleased = _castAction.WasReleasedThisFrame();
 
         InteractWasPressed = _interactAction.WasPressedThisFrame();
+
+        MapIsHeld = _mapAction.IsPressed();
        
     }
 

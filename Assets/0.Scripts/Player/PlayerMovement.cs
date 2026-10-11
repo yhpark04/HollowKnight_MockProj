@@ -39,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
     
     public bool IsGrounded { get; private set;  }
     public bool BumpedHead { get; private set; }
+    public Vector3 lastSafePosition { get; private set; }
 
     // 점프 변수
     private float _jumpBufferTime;
@@ -59,6 +60,7 @@ public class PlayerMovement : MonoBehaviour
     private void Start()
     {
         StateMachine.Initialize(States.Grounded, this);
+        lastSafePosition = Vector3.zero;
     }
 
     private void Update()
@@ -70,6 +72,11 @@ public class PlayerMovement : MonoBehaviour
         if(InputManager.InteractWasPressed)
         {
             _currentInteractable?.Interact();
+        }
+
+        if (IsGrounded && Mathf.Approximately(_rb.linearVelocity.y, 0))
+        {
+            lastSafePosition = transform.position;
         }
 
     }
@@ -90,6 +97,12 @@ public class PlayerMovement : MonoBehaviour
         _rb.linearVelocity = new Vector2(HorizontalVelocity, VerticalVelocity);
 
         //Debug.Log($"6. Rigidbody velocity: {HorizontalVelocity}, {VerticalVelocity}");
+    }
+
+    public void MoveToSafeSpot()
+    {
+        if(_rb != null) _rb.linearVelocity = Vector2.zero;
+        transform.position = lastSafePosition;
     }
 
     #region Interaction
