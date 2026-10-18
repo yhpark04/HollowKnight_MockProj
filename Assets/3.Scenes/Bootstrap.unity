@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 177403485}
   - component: {fileID: 177403484}
   m_Layer: 5
-  m_Name: Room1
+  m_Name: StartingRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -501,7 +501,7 @@ GameObject:
   - component: {fileID: 317088705}
   - component: {fileID: 317088704}
   m_Layer: 5
-  m_Name: Room6
+  m_Name: BossRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1413,7 +1413,7 @@ GameObject:
   - component: {fileID: 874683312}
   - component: {fileID: 874683311}
   m_Layer: 5
-  m_Name: Room3
+  m_Name: StartingRoom3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2217,7 +2217,7 @@ GameObject:
   - component: {fileID: 1252995452}
   - component: {fileID: 1252995451}
   m_Layer: 5
-  m_Name: Room5
+  m_Name: RoomA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7939,7 +7939,7 @@ GameObject:
   - component: {fileID: 1697143797}
   - component: {fileID: 1697143796}
   m_Layer: 5
-  m_Name: Room4
+  m_Name: SampleScene
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8168,6 +8168,7 @@ GameObject:
   - component: {fileID: 1712821432}
   - component: {fileID: 1712821434}
   - component: {fileID: 1712821433}
+  - component: {fileID: 1712821435}
   m_Layer: 5
   m_Name: Minimap
   m_TagString: Untagged
@@ -8238,6 +8239,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1712821431}
   m_CullTransparentMesh: 1
+--- !u!114 &1712821435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712821431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb48e2d16992c94aa32ad808e1ce528, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapToggle
+  minimap: {fileID: 1712821431}
 --- !u!1 &1761075612
 GameObject:
   m_ObjectHideFlags: 0
@@ -8828,7 +8842,7 @@ GameObject:
   - component: {fileID: 1891374915}
   - component: {fileID: 1891374914}
   m_Layer: 5
-  m_Name: Room2
+  m_Name: StartingRoom2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9492,6 +9506,7 @@ MonoBehaviour:
   _bodyColl: {fileID: 5161720193613498763}
   _animator: {fileID: 7387905686569895115}
   _spriteRend: {fileID: 1356401256510284448}
+  _minimapToggle: {fileID: 1712821435}
   _sideHitbox: {fileID: 71112508}
   _upHitbox: {fileID: 1611293263}
   _downHitbox: {fileID: 1662294414}

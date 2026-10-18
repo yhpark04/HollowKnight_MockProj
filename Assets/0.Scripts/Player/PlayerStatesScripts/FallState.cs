@@ -1,9 +1,12 @@
+using UnityEngine;
 
 public class FallState : IPlayerState
 {
+    private float _fallTimer;
+    private const float MinFallDurationForStun = 0.75f;
     public void Enter(PlayerMovement player)
     {
-        
+        _fallTimer = 0f;
     }
 
     public void Exit(PlayerMovement player)
@@ -19,11 +22,23 @@ public class FallState : IPlayerState
 
     public void Tick(PlayerMovement player)
     {
+        if(player.VerticalVelocity < 0f)
+        {
+            _fallTimer += Time.deltaTime;
+        }
+
         player.Abilities.HandleCast(player, canHeal: false, canFireball: true);
 
         if (player.IsGrounded && player.VerticalVelocity <= 0f)
         {
-            player.StateMachine.ChangeState(player.States.Grounded, player);
+            if(_fallTimer > MinFallDurationForStun)
+            {
+                player.StateMachine.ChangeState(player.States.LandingStun, player);
+            }
+            else
+            {
+                player.StateMachine.ChangeState(player.States.Grounded, player);
+            }
             return;
         }
         if(InputManager.AttackWasPressed)

@@ -44,6 +44,12 @@ public class GroundedState : IPlayerState
             player.StateMachine.ChangeState(player.States.Fall, player);
             return;
         }
+
+        if(InputManager.MapWasPressed)
+        {
+            player.StateMachine.ChangeState(player.States.Map, player);
+            return;
+        }
         
     }
 

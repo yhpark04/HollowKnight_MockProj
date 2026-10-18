@@ -17,6 +17,7 @@ public class InputManager : MonoBehaviour
     public static bool CastWasReleased;
 
     public static bool InteractWasPressed;
+    public static bool MapWasPressed;
     public static bool MapIsHeld;
 
     private InputAction _moveAction;
@@ -60,6 +61,7 @@ public class InputManager : MonoBehaviour
 
         InteractWasPressed = _interactAction.WasPressedThisFrame();
 
+        MapWasPressed = _mapAction.WasPressedThisFrame();
         MapIsHeld = _mapAction.IsPressed();
        
     }

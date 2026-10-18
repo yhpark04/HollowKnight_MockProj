@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class MinimapToggle : MonoBehaviour
 {
@@ -10,7 +9,7 @@ public class MinimapToggle : MonoBehaviour
         minimap.SetActive(true);
     }
 
-    private void Hide()
+    public void Hide()
     {
         minimap.SetActive(false);
     }

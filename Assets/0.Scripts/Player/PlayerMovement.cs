@@ -9,8 +9,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Collider2D _feetColl;
     [SerializeField] private Collider2D _bodyColl;
     [SerializeField] private Animator _animator;
-    public Animator Animator => _animator;
     [SerializeField] private SpriteRenderer _spriteRend;
+    [SerializeField] private MinimapToggle _minimapToggle;
+    public Animator Animator => _animator;
+    public MinimapToggle MinimapToggle => _minimapToggle;
+
 
     [Header("Attack Hitboxes")]
     [SerializeField] private AttackHitbox _sideHitbox;
@@ -95,8 +98,6 @@ public class PlayerMovement : MonoBehaviour
         VerticalVelocity = Mathf.Clamp(VerticalVelocity, -MoveStats.MaxFallSpeed, 50f);
 
         _rb.linearVelocity = new Vector2(HorizontalVelocity, VerticalVelocity);
-
-        //Debug.Log($"6. Rigidbody velocity: {HorizontalVelocity}, {VerticalVelocity}");
     }
 
     public void MoveToSafeSpot()
@@ -130,7 +131,7 @@ public class PlayerMovement : MonoBehaviour
 
     #region State Helpers
 
-    public void ApplyMove(float acceleration, float deceleration, Vector2 moveInput)
+    public void ApplyMove(float acceleration, float deceleration, Vector2 moveInput, float speedMultiplier = 1f)
     {
         if (Mathf.Abs(moveInput.x) >= MoveStats.MoveThreshold)
         {
@@ -138,7 +139,7 @@ public class PlayerMovement : MonoBehaviour
             TurnCheck(moveInput);
 
             float targetVelocity = 0f;
-            targetVelocity = moveInput.x * MoveStats.MaxWalkSpeed;
+            targetVelocity = moveInput.x * MoveStats.MaxWalkSpeed * speedMultiplier;
 
             // 부드러운 전환 (lerp)
             HorizontalVelocity = Mathf.Lerp(HorizontalVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);

@@ -9,4 +9,7 @@ public class PlayerStates
     public AttackState Attack { get; } = new AttackState();
     public HurtState Hurt { get; } = new HurtState();
     public HealState Heal { get; } = new HealState();
+
+    public MapState Map { get; } = new MapState();
+    public LandingStunState LandingStun { get; } = new LandingStunState();
 }
