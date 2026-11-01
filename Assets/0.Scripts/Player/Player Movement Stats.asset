@@ -21,6 +21,9 @@ MonoBehaviour:
   GroundLayer:
     serializedVersion: 2
     m_Bits: 256
+  HazardLayer:
+    serializedVersion: 2
+    m_Bits: 640
   GroundDetectionRayLength: 0.02
   HeadDetectionRayLength: 0.02
   WallDetectionRayLength: 0.125

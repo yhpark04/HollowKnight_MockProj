@@ -4,7 +4,6 @@ using UnityEngine;
 public class HedgeHogAI : EnemyMovement
 {
     // 만약에 waypoint 가 2개이면 flip 해서 이동하자
-
     [SerializeField] private float moveSpeed;
     [SerializeField] private int currentDirection = 1; // facing right
     public GameObject[] wayPoints;

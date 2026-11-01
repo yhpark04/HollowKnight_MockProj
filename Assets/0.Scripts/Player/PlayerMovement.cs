@@ -77,7 +77,8 @@ public class PlayerMovement : MonoBehaviour
             _currentInteractable?.Interact();
         }
 
-        if (IsGrounded && Mathf.Approximately(_rb.linearVelocity.y, 0))
+
+        if (IsGrounded && Mathf.Abs(_rb.linearVelocity.y) < 0.04f && !IsOnHazard() && HasEnoughGround())
         {
             lastSafePosition = transform.position;
         }
@@ -212,11 +213,13 @@ public class PlayerMovement : MonoBehaviour
 
         _groundHit = Physics2D.BoxCast(groundOrigin, groundSize, 0f, Vector2.down, MoveStats.GroundDetectionRayLength, MoveStats.GroundLayer);
         IsGrounded = _groundHit.collider != null;
+
         if (IsGrounded)
         {
             CanDash = true;
         }
         _animator.SetBool("isGrounded", IsGrounded);
+
         //BumpedHead();
         Vector2 headOrigin = new Vector2(_feetColl.bounds.center.x, _bodyColl.bounds.max.y);
         Vector2 headSize = new Vector2(_feetColl.bounds.size.x * MoveStats.HeadWidth, MoveStats.HeadDetectionRayLength);
@@ -224,12 +227,35 @@ public class PlayerMovement : MonoBehaviour
         _headHit = Physics2D.BoxCast(headOrigin, headSize, 0f, Vector2.up, MoveStats.HeadDetectionRayLength, MoveStats.GroundLayer);
         BumpedHead = _headHit.collider != null;
 
-        if(Abilities != null && Abilities.HasWallJump)
+        if (Abilities != null && Abilities.HasWallJump)
         {
             Vector2 wallOrigin = _bodyColl.bounds.center;
             Vector2 wallDir = _isFacingRight ? Vector2.right : Vector2.left;
             _wallHit = Physics2D.BoxCast(wallOrigin, _bodyColl.bounds.size * 0.9f, 0f, wallDir, MoveStats.WallDetectionRayLength, MoveStats.GroundLayer);
         }
+    }
+
+    private bool IsOnHazard()
+    {
+        Vector2 groundOrigin = _feetColl.bounds.center;
+        Vector2 groundSize = _feetColl.bounds.size;
+
+        return Physics2D.OverlapBox(groundOrigin, groundSize, 0f, MoveStats.HazardLayer) != null;
+    }
+
+    private bool HasEnoughGround()
+    {
+        Bounds bounds = _feetColl.bounds;
+
+        Vector2 left = new Vector2(bounds.min.x, bounds.min.y);
+        Vector2 center = new Vector2(bounds.center.x, bounds.min.y);
+        Vector2 right = new Vector2(bounds.max.x, bounds.min.y);
+
+        bool leftGround = Physics2D.Raycast(left, Vector2.down, MoveStats.GroundDetectionRayLength, MoveStats.GroundLayer);
+        bool centerGround = Physics2D.Raycast(center, Vector2.down, MoveStats.GroundDetectionRayLength, MoveStats.GroundLayer);
+        bool rightGround = Physics2D.Raycast(right, Vector2.down, MoveStats.GroundDetectionRayLength, MoveStats.GroundLayer);
+    
+        return leftGround && centerGround && rightGround;
     }
 
     public bool IsTouchingWall() => _wallHit.collider != null;

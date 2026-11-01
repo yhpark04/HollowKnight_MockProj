@@ -14,6 +14,7 @@ public class PlayerMovementStats : ScriptableObject
 
     [Header("Grounded/Collision Checks")]
     public LayerMask GroundLayer;
+    public LayerMask HazardLayer;
     public float GroundDetectionRayLength = 0.02f;
     public float HeadDetectionRayLength = 0.02f;
     public float WallDetectionRayLength = 0.125f;
