@@ -2,38 +2,71 @@ using UnityEngine;
 
 public class NecromancerBossEncounter : MonoBehaviour
 {
+    [Header("Bosses")]
     [SerializeField] private NecromancerBoss BossA;
     [SerializeField] private NecromancerBoss BossB;
+
+    [Header("Arena")]
     [SerializeField] private ArenaController arena;
 
     private NecromancerPhase _phase;
 
+    private void OnEnable()
+    {
+        FightEvents.OnBossDefeated += HandleBossDefeated;
+    }
+    private void OnDisable()
+    {
+        FightEvents.OnBossDefeated -= HandleBossDefeated;
+    }
     public void StartEncounter()
     {
         _phase = NecromancerPhase.PhaseOne;
 
         FightEvents.RaiseFightStarted();
+        FightEvents.RaisePhaseChanged(_phase);
 
         BossA.Activate();
         BossB.gameObject.SetActive(false);
+    }
+
+    private void HandleBossDefeated(NecromancerBoss boss)
+    {
+        if(_phase == NecromancerPhase.PhaseOne)
+        {
+            StartPhaseTwo();
+        }
+        else if(_phase == NecromancerPhase.PhaseTwo)
+        {
+            CheckPhaseTwoCompletion();
+        }
     }
 
     public void StartPhaseTwo()
     {
         _phase = NecromancerPhase.PhaseTwo;
 
-        BossB.gameObject.SetActive(true);
-
         FightEvents.RaisePhaseChanged(_phase);
+
+        BossA.ResetState();
+        BossB.gameObject.SetActive(true);
 
         BossA.Activate();
         BossB.Activate();
     }
 
+    private void CheckPhaseTwoCompletion()
+    {
+        if(BossA.IsDefeated && BossB.IsDefeated)
+        {
+            EndEncounter();
+        }
+    }
     private void EndEncounter()
     {
         _phase = NecromancerPhase.Defeated;
 
+        FightEvents.RaisePhaseChanged(_phase);
         FightEvents.RaiseFightEnded();
     }
 

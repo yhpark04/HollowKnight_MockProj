@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class NecromancerBoss : EnemyMovement
 {
+    public NecromancerPhase CurrentPhase { get; private set; } 
+        = NecromancerPhase.PhaseOne;
+
     [Header("References")]
     [SerializeField] private float _facingDirection = 1f;
     [SerializeField] private Collider2D _collider;
@@ -31,6 +34,10 @@ public class NecromancerBoss : EnemyMovement
     [SerializeField] private float _defeatDuration = 1.2f;
 
     public float DefeatDuration => _defeatDuration;
+
+    private NecromancerCoordinator _coordinator;
+    public NecromancerCoordinator Coordinator => _coordinator;
+
 
     private NecromancerBoomerang _activateBoomerang;
     public bool IsBoomerangActive => _activateBoomerang != null;
@@ -91,6 +98,12 @@ public class NecromancerBoss : EnemyMovement
         _collider.enabled = true;
         SetVisible(true);
     }
+    public void ResetState()
+    {
+        Debug.Log("Necromancer Boss Reset");
+        currentHealth = maxHealth;
+        IsDefeated = false;
+    }
 
 
     private void BuildBehaviourTree()
@@ -119,8 +132,14 @@ public class NecromancerBoss : EnemyMovement
         return new Sequence(
             new List<Node>
             {
-                CreatePhase1Branch(),
-                CreatePhase2Branch(),
+                new WaitForActivationNode(this),
+
+                new Selector(
+                    new List<Node>
+                    {
+                        CreatePhase1Branch(),
+                        CreatePhase2Branch()
+                    })
             });
     }
 
@@ -137,29 +156,36 @@ public class NecromancerBoss : EnemyMovement
         return new Sequence(
             new List<Node>
             {
-                new WaitForActivationNode(this),
+                new IsPhase1Node(this),
                 combatLoop
             });
     }
 
     private Node CreatePhase2Branch()
     {
+        CoordinatorNode coordinatorNode = new CoordinatorNode(this);
+
         Node combatLoop = new Repeater(new Sequence(
             new List<Node>
             {
                 new SelectAttackNode(this),
-                //new CoordinatorNode(this), (TODO)
-                new ExecuteAttackNode(this)
+                coordinatorNode,
+                new ExecuteAttackNode(this),
+                new CoordinatorCompleteNode(this, coordinatorNode)
             }));
 
         return new Sequence(
             new List<Node>
             {
-                new WaitForActivationNode(this),
+                new IsPhase2Node(this),
                 combatLoop
             });
     }
 
+    public void EnterPhase2()
+    {
+        CurrentPhase = NecromancerPhase.PhaseTwo;
+    }
     public void SetVisible(bool visible)
     {
         _sr.enabled = visible;
@@ -181,6 +207,16 @@ public class NecromancerBoss : EnemyMovement
         }
     }
 
+    public void SetCoordinator(NecromancerCoordinator coordinator)
+    {
+        _coordinator = coordinator;
+    }
+
+    public void SetCoordinatedAttack(NecromancerAttackSelector attack)
+    {
+        CurrentAttack = attack;
+    }
+
     public override void TakeDamage(int damage, Vector2 sourcePosition)
     {
         if (IsDefeated)
@@ -188,11 +224,13 @@ public class NecromancerBoss : EnemyMovement
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(0, currentHealth);
+
         EventBus.Publish(new SoulAddedEvent(soulAmount));
 
         if(currentHealth <= 0)
         {
             IsDefeated = true;
+            FightEvents.RaiseBossDefeated(this);
             return;
         }
         

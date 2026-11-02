@@ -1,11 +1,9 @@
-using UnityEngine;
-
 public class NecromancerAttackSelector
 {
     public NecromancerAttackType AttackType { get; }
 
     public bool StartFromLeft { get; }
-    public bool HighPosition { get; }
+    public bool HighPosition { get; set; }
 
     public NecromancerAttackSelector(NecromancerAttackType attackType, bool startFromLeft, bool highPosition)
     {

@@ -8,8 +8,6 @@ public struct HealthUpdateEvent
         MaxHealth = maxHealth;
     }
 }
-
-
 public struct SoulAddedEvent
 {
     public int SoulAmount;
@@ -38,4 +36,3 @@ public struct CoinUpdateEvent
         CurrentCoin = currentCoin;
     }
 }
-

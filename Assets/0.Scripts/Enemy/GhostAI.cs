@@ -31,7 +31,7 @@ public class GhostAI : EnemyMovement
             playerTransform = player.transform;
         }
 
-        attackColl.enabled = false;
+        //attackColl.enabled = false;
     }
     private void Update()
     {
