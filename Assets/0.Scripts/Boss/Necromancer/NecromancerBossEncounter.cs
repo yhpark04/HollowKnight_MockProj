@@ -46,13 +46,16 @@ public class NecromancerBossEncounter : MonoBehaviour
     {
         _phase = NecromancerPhase.PhaseTwo;
 
+        BossA.gameObject.SetActive(true);
+        BossB.gameObject.SetActive(true);
+
+        BossA.EnterPhase2();
+        BossB.EnterPhase2();
+
         FightEvents.RaisePhaseChanged(_phase);
 
         BossA.ResetState();
-        BossB.gameObject.SetActive(true);
-
-        BossA.Activate();
-        BossB.Activate();
+        BossB.ResetState();
     }
 
     private void CheckPhaseTwoCompletion()

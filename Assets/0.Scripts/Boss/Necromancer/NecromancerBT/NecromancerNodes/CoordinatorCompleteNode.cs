@@ -1,9 +1,9 @@
-using UnityEngine;
 
 public class CoordinatorCompleteNode : Node
 {
     private NecromancerBoss _boss;
     private CoordinatorNode _coordinatorNode;
+    private bool _notified;
 
     public CoordinatorCompleteNode(NecromancerBoss boss, CoordinatorNode coordinatorNode)
     {
@@ -17,9 +17,23 @@ public class CoordinatorCompleteNode : Node
         if (_coordinator == null)
             return NodeState.Failure;
 
-        _coordinator.NotifyAttackFinished(_boss);
+        if(!_notified)
+        {
+            _coordinator.NotifyAttackFinished(_boss);
+            _notified = true;
+        }
+
+        if (!_coordinator.IsRoundComplete)
+            return NodeState.Running;
+
+        _notified = false;
         _coordinatorNode.ResetSubmission();
 
         return NodeState.Success;
+    }
+
+    public override void Abort()
+    {
+        _notified = false;
     }
 }

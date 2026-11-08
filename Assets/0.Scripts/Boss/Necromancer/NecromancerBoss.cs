@@ -93,7 +93,6 @@ public class NecromancerBoss : EnemyMovement
 
     public void Activate()
     {
-        Debug.Log("Necromancer Boss is activated");
         IsActive = true;
         _collider.enabled = true;
         SetVisible(true);
@@ -101,6 +100,9 @@ public class NecromancerBoss : EnemyMovement
     public void ResetState()
     {
         Debug.Log("Necromancer Boss Reset");
+
+        Activate();
+
         currentHealth = maxHealth;
         IsDefeated = false;
     }
@@ -113,7 +115,6 @@ public class NecromancerBoss : EnemyMovement
             {
                 CreateDefeatBranch(),
                 IsActiveBranch(),
-                //CreateCombatBranch()
             });
     }
 
@@ -151,7 +152,9 @@ public class NecromancerBoss : EnemyMovement
                 new SelectAttackNode(this),
                 new VanishNode(this),
                 new ExecuteAttackNode(this)
-            }));
+            }),
+            () => CurrentPhase == NecromancerPhase.PhaseOne
+        );
 
         return new Sequence(
             new List<Node>
@@ -172,7 +175,13 @@ public class NecromancerBoss : EnemyMovement
                 coordinatorNode,
                 new ExecuteAttackNode(this),
                 new CoordinatorCompleteNode(this, coordinatorNode)
-            }));
+            }),
+            () =>
+            {
+                Debug.Log($"{name}: CHecking Phase 2: {CurrentPhase}");
+                return CurrentPhase == NecromancerPhase.PhaseTwo;
+            }
+        );
 
         return new Sequence(
             new List<Node>
@@ -365,8 +374,7 @@ public class NecromancerBoss : EnemyMovement
     }
     public void FinishDefeat()
     {
-        FightEvents.RaiseFightEnded();
-
+        IsActive = false;
         gameObject.SetActive(false);
     }
 

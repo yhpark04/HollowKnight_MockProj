@@ -20,11 +20,6 @@ public class PlayerSoul : MonoBehaviour
         EventBus.UnSubscribe<SoulAddedEvent>(AddSoul);
     }
 
-    public bool CheckEnoughSoul(int amount)
-    {
-        return currentSoul >= amount;
-    }
-
     public void AddSoul(SoulAddedEvent e)
     {
         currentSoul = Mathf.Clamp(currentSoul + e.SoulAmount, 0, maxSoul);
@@ -52,9 +47,8 @@ public class PlayerSoul : MonoBehaviour
         currentSoul = Mathf.Max(0, amount);
     }
 
-
-    public void DebugSoulCheck()
-    {
-        Debug.Log($"Current Soul: {currentSoul}");
-    }
+    //public void DebugSoulCheck()
+    //{
+    //    Debug.Log($"Current Soul: {currentSoul}");
+    //}
 }

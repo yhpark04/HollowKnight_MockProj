@@ -36,3 +36,4 @@ public struct CoinUpdateEvent
         CurrentCoin = currentCoin;
     }
 }
+

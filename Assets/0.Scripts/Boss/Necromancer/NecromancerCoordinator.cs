@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Linq.Expressions;
 
 public class NecromancerCoordinator : MonoBehaviour
 {
@@ -30,13 +29,16 @@ public class NecromancerCoordinator : MonoBehaviour
     private NecromancerBoss _firstBoss;
     private NecromancerBoss _secondBoss;
 
-    private bool _firstFinished;
-    private bool _secondStarted;
+    //private bool _firstFinished;
+    //private bool _secondStarted;
+    //private bool _secondFinished;
 
     private bool _isWaitingForSecond;
     private Coroutine _staggerCoroutine;
 
     private bool _discardBoomerangRound;
+
+    public bool IsRoundComplete => !_roundResolved;
 
     private void Awake()
     {
@@ -47,7 +49,9 @@ public class NecromancerCoordinator : MonoBehaviour
 
     public void SubmitSelection(NecromancerBoss boss, NecromancerAttackSelector selection)
     {
-        if(boss == _bossA)
+        Debug.Log($"{boss.name} submitted: {selection.AttackType}");
+
+        if (boss == _bossA)
         {
             _selectionA = selection;
             _hasSelectionA = true;
@@ -57,9 +61,11 @@ public class NecromancerCoordinator : MonoBehaviour
             _selectionB = selection;
             _hasSelectionB = true;
         }
+        Debug.Log($"A: {_hasSelectionA}, B: {_hasSelectionB}");
 
-        if(_hasSelectionA && _hasSelectionB && !_roundResolved)
+        if (_hasSelectionA && _hasSelectionB && !_roundResolved)
         {
+            Debug.Log("Both selections received. Resolving...");
             ResolveSelections(); 
         }
     }
@@ -71,8 +77,8 @@ public class NecromancerCoordinator : MonoBehaviour
         _canExecuteA = false;
         _canExecuteB = false;
 
-        _firstFinished = false;
-        _secondStarted = false;
+        //_firstFinished = false;
+        //_secondStarted = false;
 
         NecromancerAttackType typeA = _selectionA.AttackType;
         NecromancerAttackType typeB = _selectionB.AttackType;
@@ -174,7 +180,9 @@ public class NecromancerCoordinator : MonoBehaviour
 
     private void StartStaggeredExecution()
     {
-        if(_firstBoss == _bossA)
+        Debug.Log($"First boss: {_firstBoss.name}");
+        Debug.Log($"Second boss: {_secondBoss.name}");
+        if (_firstBoss == _bossA)
         {
             _canExecuteA = true;
         }
@@ -183,17 +191,23 @@ public class NecromancerCoordinator : MonoBehaviour
             _canExecuteB = true;
         }
 
+        Debug.Log($"Can A execute: {_canExecuteA}");
+        Debug.Log($"Can B execute: {_canExecuteB}");
+
         _isWaitingForSecond = false;
     }
 
     public bool CanExecute(NecromancerBoss boss)
     {
+
         if (!_roundResolved)
             return false;
+
         if (boss == _bossA)
             return _canExecuteA;
-        if(boss == _bossB)
+        if (boss == _bossB)
             return _canExecuteB;
+
 
         return false;
     }
@@ -227,7 +241,7 @@ public class NecromancerCoordinator : MonoBehaviour
 
         if(boss == _firstBoss)
         {
-            _firstFinished = true;
+            //_firstFinished = true;
 
             if(!_isWaitingForSecond)
             {
@@ -235,16 +249,15 @@ public class NecromancerCoordinator : MonoBehaviour
                 _staggerCoroutine = StartCoroutine(StartSecondBoss());
             }
         }
-        else if(boss == _secondBoss)
-        {
-            _secondFinished = true;
-        }
+        //else if(boss == _secondBoss)
+        //{
+        //    _secondFinished = true;
+        //}
 
         if (_finishedA && _finishedB)
             FinishRound();
     }
 
-    private bool _secondFinished;
 
     private IEnumerator StartSecondBoss()
     {
@@ -257,7 +270,7 @@ public class NecromancerCoordinator : MonoBehaviour
         else
             _canExecuteB = true;
 
-        _secondStarted = true;
+        //_secondStarted = true;
     }
 
     private void FinishRound()
@@ -286,9 +299,9 @@ public class NecromancerCoordinator : MonoBehaviour
         _firstBoss = null;
         _secondBoss = null;
 
-        _firstFinished = false;
-        _secondStarted = false;
-        _secondFinished = false;
+        //_firstFinished = false;
+        //_secondStarted = false;
+        //_secondFinished = false;
         _isWaitingForSecond = false;
 
         _selectionA = null;

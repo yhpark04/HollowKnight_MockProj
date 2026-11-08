@@ -30,7 +30,6 @@ public class ArenaController : MonoBehaviour
 
     private void CloseArena()
     {
-
         floor.SetActive(true);
         hazards.SetActive(false);
         cageDoor.SetActive(false);
