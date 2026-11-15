@@ -8,6 +8,6 @@ public class Bench : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        CheckpointManager.Instance.SetCheckpoint(_respawnPoint);
+        CheckpointManager.Instance.SetCheckpoint(_respawnPoint, gameObject.scene.name);
     }
 }

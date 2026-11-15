@@ -35,6 +35,9 @@ public class PlayerMovement : MonoBehaviour
     private bool _isFacingRight;
     public bool IsFacingRight => _isFacingRight;
 
+    private float _defaultGravityScale;
+    private bool _isMovementLocked;
+
     //충돌 확인 변수
     private RaycastHit2D _groundHit;
     private RaycastHit2D _headHit;
@@ -59,6 +62,8 @@ public class PlayerMovement : MonoBehaviour
 
         States = new PlayerStates();
         StateMachine = new PlayerStateMachine();
+
+        _defaultGravityScale = _rb.gravityScale;
     }
     private void Start()
     {
@@ -69,6 +74,10 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         CountTimers();
+
+        if (_isMovementLocked)
+            return;
+
         // 입력/조건은 update에서, 실제 움직임/물리 행동은 FixedUpdate 구분
         StateMachine.Tick(this);
 
@@ -88,9 +97,26 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         CollisionChecks();
+
+        if (_isMovementLocked)
+            return;
+
         StateMachine.PhysicsTick(this);
         ApplyVelocityToRigidbody();
         _animator.SetFloat("yVelocity", VerticalVelocity);
+    }
+
+    public void LockMovement()
+    {
+        _isMovementLocked = true;
+        _rb.linearVelocity = Vector2.zero;
+        _rb.gravityScale = 0f;
+    }
+
+    public void UnlockMovement()
+    {
+        _isMovementLocked = false;
+        _rb.gravityScale = _defaultGravityScale;
     }
 
     private void ApplyVelocityToRigidbody()

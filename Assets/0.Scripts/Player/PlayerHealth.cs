@@ -8,6 +8,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private float _invincibilityDuration = 1f;
     [SerializeField] private float _knockbackForce = 8f;
 
+    public int MaxHealth => _maxHealth;
+
     private int _currentHealth;
     private float _invincibilityTimer;
     private PlayerMovement _movement;

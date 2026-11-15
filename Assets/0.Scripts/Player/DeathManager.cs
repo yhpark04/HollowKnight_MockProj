@@ -1,4 +1,6 @@
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DeathManager : MonoBehaviour
 {
@@ -6,12 +8,23 @@ public class DeathManager : MonoBehaviour
     [SerializeField] private PlayerHealth _playerHealth;
     [SerializeField] private PlayerMoney _playerMoney;
     [SerializeField] private PlayerSoul _playerSoul;
+    [SerializeField] private RoomTransitionManager _roomTransitionManager;
 
     [Header("GhostEnemy")]
-    //[SerializeField] private LostSoul _ghostPrefab;
+    [SerializeField] private GhostAI _ghostPrefab;
+    private GhostAI activeGhost;
 
+    private LostResources _lostResources = new LostResources();
 
-    private LostResources _lostResources;
+    private void OnEnable()
+    {
+        _roomTransitionManager.OnRoomEntered += HandleRoomEntered;
+    }
+
+    private void OnDisable()
+    {
+        _roomTransitionManager.OnRoomEntered -= HandleRoomEntered;
+    }
 
     private void Awake()
     {
@@ -25,39 +38,56 @@ public class DeathManager : MonoBehaviour
 
     private void HandlePlayerDeath()
     {
-        Vector3 deathPosition = _playerHealth.transform.position;
+        SaveLastResources();
 
-        int coin = _playerMoney.CurrentCoins;
-        int soul = _playerSoul.CurrentSoul;
 
-        _lostResources = new LostResources(coin, soul, deathPosition);
-
-        _playerMoney.SetCoin(0);
-        _playerSoul.SetSoul(0);
-
-        //SpawnGhost(deathPosition);
-
+        // playerstate -> death state
+        // death animation
+        // respawn
         RespawnPlayer();
         
     }
 
-    //private void SpawnGhost(Vector3 position)
-    //{
-    //    LostSoul ghost = Instantiate(_ghostPrefab, position, Quaternion.identity);
-    //    ghost.Intialize();
-    //}
-
     private void RespawnPlayer()
     {
-        _playerHealth.transform.position = CheckpointManager.Instance.RespawnPosition;
+        _roomTransitionManager.RespawnTo(CheckpointManager.Instance.RespawnScene, CheckpointManager.Instance.RespawnPosition);
+        //_playerHealth.transform.position = CheckpointManager.Instance.RespawnPosition;
         
         _playerHealth.SetToMaxHealth();
-
-        // player should return to respawn point that is in a different scene.
-        // player movement set to 0
-        // enemy states should be reset.
-        // player camera reset
         
+    }
+
+    private void SaveLastResources()
+    {
+        _lostResources.Coin = _playerMoney.CurrentCoins;
+        _lostResources.Soul = _playerSoul.CurrentSoul;
+
+        _lostResources.DeathPosition = _playerHealth.transform.position;
+        _lostResources.DeathScene = _roomTransitionManager.CurrentRoom;
+
+        Debug.Log(_lostResources.DeathScene);
+
+        _playerMoney.SetCoin(0);
+        _playerSoul.SetSoul(0);
+    }
+
+    private void HandleRoomEntered(string sceneName)
+    {
+        if (!_lostResources.HasLostResources)
+            return;
+        if (_lostResources.DeathScene != sceneName)
+            return;
+
+        if (_ghostPrefab == null)
+            return;
+        SpawnGhost();
+    }
+
+    private void SpawnGhost()
+    {
+        activeGhost = Instantiate(_ghostPrefab, _lostResources.DeathPosition, Quaternion.identity);
+
+        activeGhost.Initialize(_lostResources.Coin, _lostResources.Soul, _playerHealth.MaxHealth);
     }
 
 }

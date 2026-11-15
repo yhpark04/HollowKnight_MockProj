@@ -414,6 +414,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180533264}
   m_CullTransparentMesh: 1
+--- !u!1 &183137075
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183137076}
+  m_Layer: 0
+  m_Name: '[Managers]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &183137076
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183137075}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.43559, y: -7.31095, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 446347564}
+  - {fileID: 368844485}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &298763020
 GameObject:
   m_ObjectHideFlags: 0
@@ -643,6 +676,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 334673386}
   m_CullTransparentMesh: 1
+--- !u!1 &368844483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 368844485}
+  - component: {fileID: 368844484}
+  m_Layer: 0
+  m_Name: DeathManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &368844484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368844483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f33d7148a5d06d4fad09103119b3157, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathManager
+  _playerHealth: {fileID: 7387905686569895118}
+  _playerMoney: {fileID: 7387905686569895125}
+  _playerSoul: {fileID: 7387905686569895120}
+  _roomTransitionManager: {fileID: 7387905686569895128}
+  _ghostPrefab: {fileID: 9082829658840686076, guid: 4338152d7c711eb43bf0e2aa8afded92, type: 3}
+--- !u!4 &368844485
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368844483}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 74.18463, y: -1.5700603, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 183137076}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &372813629
 GameObject:
   m_ObjectHideFlags: 0
@@ -755,12 +837,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 446347562}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.53594, y: -3.11045, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.8996496, y: 4.2004995, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 183137076}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &474615883
 GameObject:
@@ -970,7 +1052,7 @@ Transform:
   m_GameObject: {fileID: 474900723}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 92.843796, y: -42.51169, z: -10}
+  m_LocalPosition: {x: -23.65621, y: 12.98831, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8642,7 +8724,7 @@ Transform:
   m_GameObject: {fileID: 1793760887}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 92.843796, y: -42.51169, z: -10}
+  m_LocalPosition: {x: -23.65621, y: 12.98831, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9401,7 +9483,6 @@ GameObject:
   - component: {fileID: 7387905686569895115}
   - component: {fileID: 7387905686569895117}
   - component: {fileID: 7387905686569895118}
-  - component: {fileID: 7387905686569895119}
   - component: {fileID: 7387905686569895125}
   - component: {fileID: 7387905686569895127}
   - component: {fileID: 7387905686569895120}
@@ -9409,7 +9490,7 @@ GameObject:
   - component: {fileID: 7387905686569895123}
   - component: {fileID: 7387905686569895122}
   - component: {fileID: 7387905686569895124}
-  - component: {fileID: 7387905686569895126}
+  - component: {fileID: 7387905686569895128}
   m_Layer: 6
   m_Name: PLAYER
   m_TagString: Untagged
@@ -9479,7 +9560,7 @@ Transform:
   m_GameObject: {fileID: 4629697868624340268}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 102.4, y: -47.3, z: 0}
+  m_LocalPosition: {x: -14.1, y: 8.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9567,20 +9648,6 @@ MonoBehaviour:
   _maxHealth: 5
   _invincibilityDuration: 1
   _knockbackForce: 8
---- !u!114 &7387905686569895119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4629697868624340268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65d59fd60457b2b469413c10c41fee57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionManager
-  screenFader: {fileID: 1266548516}
-  camManager: {fileID: 130148989}
 --- !u!114 &7387905686569895120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9669,21 +9736,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMoney
   coin: 0
---- !u!114 &7387905686569895126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4629697868624340268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f33d7148a5d06d4fad09103119b3157, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DeathManager
-  _playerHealth: {fileID: 7387905686569895118}
-  _playerMoney: {fileID: 7387905686569895125}
-  _playerSoul: {fileID: 7387905686569895120}
 --- !u!114 &7387905686569895127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9697,6 +9749,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinDisplay
   _text: {fileID: 1775385962}
+--- !u!114 &7387905686569895128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4629697868624340268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65d59fd60457b2b469413c10c41fee57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionManager
+  screenFader: {fileID: 1266548516}
+  camManager: {fileID: 130148989}
+  playerTransform: {fileID: 5607552325334535497}
+  playerMovement: {fileID: 7387905686569895114}
+  initialRoom: StartingRoom
 --- !u!4 &7447645987451501216
 Transform:
   m_ObjectHideFlags: 0
@@ -9778,7 +9847,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 948607188}
-  - {fileID: 446347564}
+  - {fileID: 183137076}
   - {fileID: 130148988}
   - {fileID: 2071015625}
   - {fileID: 2079086538}

@@ -2,15 +2,10 @@ using UnityEngine;
 
 public class LostResources
 {
-    public int Coin { get; }
-    public int Soul { get; }
-
-    public Vector3 DeathPosition { get; }
-
-    public LostResources(int coin, int soul, Vector3 deathPosition)
-    {
-        Coin = coin;
-        Soul = soul;
-        DeathPosition = deathPosition;
-    }
+    public int Coin;
+    public int Soul;
+    public Vector3 DeathPosition;
+    public string DeathScene;
+    public bool HasLostResources => Coin > 0 || Soul > 0;
 }
+

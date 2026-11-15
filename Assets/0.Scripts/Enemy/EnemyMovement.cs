@@ -44,7 +44,7 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource, ICoinSourc
 
         SpawnDamageParticles(sourcePosition);
 
-        EventBus.Publish(new SoulAddedEvent(soulAmount));
+        GiveSoul();
 
         if(currentHealth <= 0 ) {
             // 적 죽음 이벤트를 추가해서 적 끼리도 이벤트를 받을때 currentState를 바꾸는 형식으로,
@@ -88,4 +88,16 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource, ICoinSourc
         damageParticlesInstance = Instantiate(damageParticles, transform.position, spawnRotation);
     }
 
+    //public void SetRewards(int coins, int totalSoul, int health)
+    //{
+    //    coinAmount = coins;
+    //    maxHealth = health;
+    //    currentHealth = maxHealth;
+
+    //    soulAmount = Mathf.CeilToInt((float)totalSoul / maxHealth);
+    //}
+    protected virtual void GiveSoul()
+    {
+        EventBus.Publish(new SoulAddedEvent(soulAmount));
+    }
 }
