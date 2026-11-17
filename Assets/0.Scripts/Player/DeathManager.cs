@@ -87,7 +87,24 @@ public class DeathManager : MonoBehaviour
     {
         activeGhost = Instantiate(_ghostPrefab, _lostResources.DeathPosition, Quaternion.identity);
 
-        activeGhost.Initialize(_lostResources.Coin, _lostResources.Soul, _playerHealth.MaxHealth);
+        activeGhost.Initialize(_lostResources.Coin, _lostResources.Soul, _playerHealth.MaxHealth, this);
     }
+
+    public void RecoverLostResources()
+    {
+        if (!_lostResources.HasLostResources)
+            return;
+
+        _playerMoney.SetCoin(_playerMoney.CurrentCoins + _lostResources.Coin);
+        _playerSoul.SetSoul(_playerSoul.CurrentSoul + _lostResources.Soul);
+
+        _lostResources.Coin = 0;
+        _lostResources.Soul = 0;
+        _lostResources.DeathPosition = Vector3.zero;
+        _lostResources.DeathScene = string.Empty;
+
+        activeGhost = null;
+    }
+
 
 }

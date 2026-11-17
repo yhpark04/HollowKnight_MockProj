@@ -42,7 +42,8 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource, ICoinSourc
         currentHealth -= amount;
         currentHealth = Mathf.Max(currentHealth, 0);
 
-        SpawnDamageParticles(sourcePosition);
+        if(damageParticles != null)
+            SpawnDamageParticles(sourcePosition);
 
         GiveSoul();
 
@@ -58,7 +59,8 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource, ICoinSourc
         if (_rb != null) _rb.linearVelocity = Vector2.zero;
         if (_animator != null) _animator.SetTrigger("deadTrigg");
 
-        coinDropper.DropCoins(coinAmount);
+        if(coinDropper != null)
+            coinDropper.DropCoins(coinAmount);
 
         GetComponent<Collider2D>().enabled = false;
         Destroy(gameObject, 1f);

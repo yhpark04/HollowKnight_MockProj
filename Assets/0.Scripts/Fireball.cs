@@ -7,9 +7,14 @@ public class Fireball : MonoBehaviour
     [SerializeField] private float speed = 7f;
     [SerializeField] private LayerMask hittableLayer;
 
-
     private int direction;
     private bool hasCrashed;
+
+    public void Initialize(bool turnRight, LayerMask targetLayers)
+    {
+        SetDirection(turnRight);
+        hittableLayer = targetLayers;
+    }
 
     public void SetDirection(bool turnRight)
     {
