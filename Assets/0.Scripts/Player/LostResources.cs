@@ -6,6 +6,6 @@ public class LostResources
     public int Soul;
     public Vector3 DeathPosition;
     public string DeathScene;
-    public bool HasLostResources => Coin > 0 || Soul > 0;
+    public bool HasLostResources => Coin >= 0 || Soul >= 0;
 }
 

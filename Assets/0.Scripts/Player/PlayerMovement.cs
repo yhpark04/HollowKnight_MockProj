@@ -63,12 +63,14 @@ public class PlayerMovement : MonoBehaviour
         States = new PlayerStates();
         StateMachine = new PlayerStateMachine();
 
+        CheckpointManager.Instance.SetStartingCheckpoint(transform.position, gameObject.scene.name);
         _defaultGravityScale = _rb.gravityScale;
     }
     private void Start()
     {
         StateMachine.Initialize(States.Grounded, this);
         lastSafePosition = Vector3.zero;
+
     }
 
     private void Update()

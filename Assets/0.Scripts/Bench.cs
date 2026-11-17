@@ -4,7 +4,7 @@ public class Bench : MonoBehaviour, IInteractable
 {
     [SerializeField] private Transform _respawnPoint;
 
-    public Transform RespawnPoint => _respawnPoint;
+    //public Transform RespawnPoint => _respawnPoint;
 
     public void Interact()
     {
