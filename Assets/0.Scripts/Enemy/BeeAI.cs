@@ -210,10 +210,11 @@ public class BeeAI : EnemyMovement
     {
         if (playerTransform == null) return;
 
-        float direction = playerTransform.position.x - transform.position.x;
-        if (direction == 0) return;
+        float direction = playerTransform.position.x - transform.position.x > 0 ? 1 : -1;
 
-        _sr.flipX = direction > 0;
+        transform.localScale = new Vector2(-direction, 1f);
+
+        //_sr.flipX = direction > 0;
     }
 
     private void ChangeState(EnemyState newState)

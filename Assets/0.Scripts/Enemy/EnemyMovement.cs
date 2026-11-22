@@ -27,8 +27,8 @@ public class EnemyMovement : MonoBehaviour, IDamageable, ISoulSource, ICoinSourc
     protected virtual void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _sr = GetComponent<SpriteRenderer>();
-        _animator = GetComponent<Animator>();
+        _sr = GetComponentInChildren<SpriteRenderer>();
+        _animator = GetComponentInChildren<Animator>();
     }
     protected virtual void Start()
     {

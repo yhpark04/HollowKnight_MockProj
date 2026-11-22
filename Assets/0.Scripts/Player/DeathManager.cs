@@ -69,6 +69,7 @@ public class DeathManager : MonoBehaviour
 
         _playerMoney.SetCoin(0);
         _playerSoul.SetSoul(0);
+
     }
 
     private void HandleRoomEntered(string sceneName)
@@ -78,8 +79,9 @@ public class DeathManager : MonoBehaviour
         if (_lostResources.DeathScene != sceneName)
             return;
 
-        if (_ghostPrefab == null)
+        if (activeGhost != null)
             return;
+
         SpawnGhost();
     }
 

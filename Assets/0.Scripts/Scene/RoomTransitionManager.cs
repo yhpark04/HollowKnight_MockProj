@@ -29,7 +29,13 @@ public class RoomTransitionManager : MonoBehaviour
             if(scene.isLoaded && scene.name != "Bootstrap")
             {
                 currentRoom = scene.name;
+                if (currentRoom == initialRoom)
+                {
+                    EnterRoom(initialRoom, "INIT");
+                }
+
                 break;
+
             }
         }
 
@@ -43,7 +49,7 @@ public class RoomTransitionManager : MonoBehaviour
         }
         else if(!string.IsNullOrEmpty(initialRoom))
         {
-            EnterRoom(initialRoom, "");
+            EnterRoom(initialRoom, "INIT");
         }
     }
 

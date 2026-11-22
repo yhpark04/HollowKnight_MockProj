@@ -283,10 +283,12 @@ public class MushroomAI : EnemyMovement
     }
     private void UpdateSpriteDirection()
     {
-        if(_sr != null)
-        {
-            _sr.flipX = _currentDirection == 1 ? true : false;
-        }
+        transform.localScale = new Vector2(-_currentDirection, 1f);
+
+        //if (_sr != null)
+        //{
+        //    _sr.flipX = _currentDirection == 1 ? true : false;
+        //}
     }
 
     private void OnDrawGizmos()

@@ -22,6 +22,8 @@ public class GhostAI : EnemyMovement
     [Header("Player Detection")]
     [SerializeField] private float detectionDistance = 8f;
     [SerializeField] private float attackDistance = 1.5f;
+    [SerializeField] private float verticalAlignSpeed = 3f;
+    [SerializeField] private float verticalAlignTolerance = 0.2f;
     [SerializeField] private float verticalAttackTolerance = 0.5f;
     
     private Transform playerTransform;
@@ -30,7 +32,7 @@ public class GhostAI : EnemyMovement
 
     [Header("Attack Movement")]
     [SerializeField] private float hoverSpeed = 4f;
-    [SerializeField] private Collider2D attackColl;
+    //[SerializeField] private Collider2D attackColl;
     [SerializeField] private float attackDuration = 0.4f;
     [SerializeField] private float meleeCooldown = 1.5f;
 
@@ -78,7 +80,7 @@ public class GhostAI : EnemyMovement
             _playerAbilities = player.GetComponent<PlayerUnlockAbilities>();
         }
 
-        attackColl.enabled = false;
+        //attackColl.enabled = false;
     }
 
     private void Update()
@@ -172,7 +174,7 @@ public class GhostAI : EnemyMovement
         FacePlayer();
 
         // 공격 범위 내에 있으면 일반 공격
-        if(distance <= attackDistance)
+        if(IsPlayerOnSameYLevel() && distance <= attackDistance)
         {
             ChangeState(EnemyState.MeleeAttack);
             return;
@@ -185,8 +187,21 @@ public class GhostAI : EnemyMovement
             return;
         }
 
-        _rb.linearVelocity = toPlayer.normalized * hoverSpeed;
-        
+        // Horizontal Movement
+        float horizontalDirection = Mathf.Sign(playerTransform.position.x - transform.position.x);
+        // Vertical Alignment
+        float verticalDifference = playerTransform.position.y - transform.position.y;
+
+        float verticalVelocity = 0f;
+
+        if (Mathf.Abs(verticalDifference) > verticalAlignTolerance)
+        {
+            verticalVelocity = Mathf.Sign(verticalDifference) * verticalAlignSpeed;
+        }
+        _rb.linearVelocity = new Vector2(horizontalDirection * hoverSpeed, verticalVelocity);
+
+        //_rb.linearVelocity = toPlayer.normalized * hoverSpeed;
+
     }
 
     // 기본 공격
@@ -198,8 +213,8 @@ public class GhostAI : EnemyMovement
 
         if (_stateTimer >= attackDuration)
         {
-            if (attackColl != null)
-                attackColl.enabled = false;
+            //if (attackColl != null)
+            //    attackColl.enabled = false;
 
             _attackCooldown = meleeCooldown;
             _currentCooldown = meleeCooldown;
@@ -254,10 +269,10 @@ public class GhostAI : EnemyMovement
     {
         if (playerTransform == null) return;
 
-        float direction = playerTransform.position.x - transform.position.x;
-        if (direction == 0) return;
+        float direction = playerTransform.position.x - transform.position.x > 0? 1: -1;
 
-        _sr.flipX = direction < 0;
+        transform.localScale = new Vector2(direction, 1f);
+        //_sr.flipX = direction < 0 ? true : false ;
     }
 
     private void ChangeState(EnemyState newState)
@@ -267,13 +282,13 @@ public class GhostAI : EnemyMovement
         _currentState = newState;
         _stateTimer = 0f;
 
-        if (newState != EnemyState.MeleeAttack && attackColl != null)
-            attackColl.enabled = false;
+        //if (newState != EnemyState.MeleeAttack && attackColl != null)
+        //    attackColl.enabled = false;
 
         if(newState == EnemyState.MeleeAttack)
         {
-            if (attackColl != null)
-                attackColl.enabled = true;
+            //if (attackColl != null)
+            //    attackColl.enabled = true;
             if (_animator != null)
                 _animator.SetTrigger("attackTrigg");
         }
@@ -319,8 +334,8 @@ public class GhostAI : EnemyMovement
 
         if (_rb != null)
             _rb.linearVelocity = Vector2.zero;
-        if (attackColl != null)
-            attackColl.enabled = false;
+        //if (attackColl != null)
+        //    attackColl.enabled = false;
         if (_animator != null)
             _animator.SetTrigger("deadTrigg");
 

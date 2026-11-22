@@ -45,6 +45,8 @@ public class PlayerSoul : MonoBehaviour
     public void SetSoul(int amount)
     {
         currentSoul = Mathf.Max(0, amount);
+
+        EventBus.Publish(new SoulUpdateEvent(currentSoul, maxSoul));
     }
 
     //public void DebugSoulCheck()
