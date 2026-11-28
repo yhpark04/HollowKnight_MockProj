@@ -23,6 +23,14 @@ public class NecromancerCoordinator : MonoBehaviour
     private bool _roundResolved;
     private bool _isSynchronized;
 
+    private int _roundId;
+    public int RoundId => _roundId;
+
+    private NecromancerBoss Partner(NecromancerBoss b) => b == _bossA ? _bossB : _bossA;
+    private bool PartnerGone(NecromancerBoss b) => Partner(b).IsDefeated;
+    private bool HasSelection(NecromancerBoss b) => b == _bossA ? _hasSelectionA : _hasSelectionB;
+    private bool HasFinished(NecromancerBoss b) => b == _bossA ? _finishedA : _finishedB;
+
     private NecromancerAttackSelector _selectionA;
     private NecromancerAttackSelector _selectionB;
 
@@ -45,11 +53,8 @@ public class NecromancerCoordinator : MonoBehaviour
         _bossA.SetCoordinator(this);
         _bossB.SetCoordinator(this);
     }
-
-
     public void SubmitSelection(NecromancerBoss boss, NecromancerAttackSelector selection)
     {
-        Debug.Log($"{boss.name} submitted: {selection.AttackType}");
 
         if (boss == _bossA)
         {
@@ -61,11 +66,15 @@ public class NecromancerCoordinator : MonoBehaviour
             _selectionB = selection;
             _hasSelectionB = true;
         }
-        Debug.Log($"A: {_hasSelectionA}, B: {_hasSelectionB}");
+
+        if(PartnerGone(boss))
+        {
+            ResolveSolo(boss);
+            return;
+        }
 
         if (_hasSelectionA && _hasSelectionB && !_roundResolved)
         {
-            Debug.Log("Both selections received. Resolving...");
             ResolveSelections(); 
         }
     }
@@ -145,15 +154,18 @@ public class NecromancerCoordinator : MonoBehaviour
 
     private void ResolveSingleBoomerang()
     {
+        _isSynchronized = false;
         _discardBoomerangRound = true;
 
         if(_selectionA.AttackType == NecromancerAttackType.Boomerang)
         {
             _firstBoss = _bossB;
+            _secondBoss = _bossA;
         }
         else
         {
             _firstBoss = _bossA;
+            _secondBoss = _bossB;
         }
 
         StartStaggeredExecution();
@@ -180,21 +192,13 @@ public class NecromancerCoordinator : MonoBehaviour
 
     private void StartStaggeredExecution()
     {
-        Debug.Log($"First boss: {_firstBoss.name}");
-        Debug.Log($"Second boss: {_secondBoss.name}");
-        if (_firstBoss == _bossA)
-        {
-            _canExecuteA = true;
-        }
-        else
-        {
-            _canExecuteB = true;
-        }
+        SetCanExecute(_firstBoss, true);
 
-        Debug.Log($"Can A execute: {_canExecuteA}");
-        Debug.Log($"Can B execute: {_canExecuteB}");
-
-        _isWaitingForSecond = false;
+        if(_secondBoss != null)
+        {
+            _isWaitingForSecond = true;
+            _staggerCoroutine = StartCoroutine(StartSecondBoss());
+        }
     }
 
     public bool CanExecute(NecromancerBoss boss)
@@ -212,8 +216,16 @@ public class NecromancerCoordinator : MonoBehaviour
         return false;
     }
 
+
+
     public void NotifyAttackFinished(NecromancerBoss boss)
     {
+        if(PartnerGone(boss))
+        {
+            FinishRound();
+            return;
+        }
+
         if(_discardBoomerangRound && boss == _firstBoss)
         {
             FinishRound();
@@ -231,33 +243,94 @@ public class NecromancerCoordinator : MonoBehaviour
             _canExecuteB = false;
         }
 
-        if (_isSynchronized)
-        {
-            if (_finishedA && _finishedB)
-                FinishRound();
-
-            return;
-        }
-
-        if(boss == _firstBoss)
-        {
-            //_firstFinished = true;
-
-            if(!_isWaitingForSecond)
-            {
-                _isWaitingForSecond = true;
-                _staggerCoroutine = StartCoroutine(StartSecondBoss());
-            }
-        }
-        //else if(boss == _secondBoss)
+        //if (_isSynchronized)
         //{
-        //    _secondFinished = true;
+        //    if (_finishedA && _finishedB)
+        //        FinishRound();
+
+        //    return;
+        //}
+
+        //if(boss == _firstBoss)
+        //{
+
+        //    if(!_isWaitingForSecond)
+        //    {
+        //        _isWaitingForSecond = true;
+        //        _staggerCoroutine = StartCoroutine(StartSecondBoss());
+        //    }
         //}
 
         if (_finishedA && _finishedB)
             FinishRound();
     }
 
+    public void OnBossDefeated(NecromancerBoss dead)
+    {
+        NecromancerBoss survivor = Partner(dead);
+
+        if(_staggerCoroutine != null)
+        {
+            StopCoroutine(_staggerCoroutine);
+            _staggerCoroutine = null;
+        }
+        _isWaitingForSecond = false;
+
+        ClearBoss(dead);
+
+        if (survivor.IsDefeated) return;
+
+        if(_roundResolved)
+        {
+            _isSynchronized = false;
+            _discardBoomerangRound = false;
+            _firstBoss = survivor;
+            _secondBoss = null;
+
+            if (HasFinished(survivor))
+                FinishRound();
+            else if (HasSelection(survivor))
+                SetCanExecute(survivor, true);
+        }
+        else if(HasSelection(survivor))
+        {
+            ResolveSolo(survivor);
+        }
+    }
+
+    private void ResolveSolo(NecromancerBoss boss)
+    {
+        _roundResolved = true;
+        _isSynchronized = false;
+        _discardBoomerangRound = false;
+        _firstBoss = boss;
+        _secondBoss = null;
+        SetCanExecute(boss, true);
+    }
+
+    private void SetCanExecute(NecromancerBoss b, bool value)
+    {
+        if (b == _bossA) _canExecuteA = value;
+        else _canExecuteB = value;
+    }
+
+    private void ClearBoss(NecromancerBoss b)
+    {
+        if(b == _bossA)
+        {
+            _hasSelectionA = false;
+            _selectionA = null;
+            _canExecuteA = false;
+            _finishedA = false;
+        }
+        else
+        {
+            _hasSelectionB = false;
+            _selectionB = null;
+            _canExecuteB = false;
+            _finishedB = false;
+        }
+    }
 
     private IEnumerator StartSecondBoss()
     {
@@ -265,12 +338,9 @@ public class NecromancerCoordinator : MonoBehaviour
 
         yield return new WaitForSeconds(delay);
 
-        if (_secondBoss == _bossA)
-            _canExecuteA = true;
-        else
-            _canExecuteB = true;
-
-        //_secondStarted = true;
+        SetCanExecute(_secondBoss, true);
+        _isWaitingForSecond = false;
+        _staggerCoroutine = null;
     }
 
     private void FinishRound()
@@ -308,7 +378,24 @@ public class NecromancerCoordinator : MonoBehaviour
         _selectionB = null;
 
         _discardBoomerangRound = false;
+
+        _roundId++;
     }
 
+    public void ResetCoordinator()
+    {
+        if (_staggerCoroutine != null) StopCoroutine(_staggerCoroutine);
+        _staggerCoroutine = null;
+
+        _hasSelectionA = _hasSelectionB = false;
+        _canExecuteA = _canExecuteB = false;
+        _finishedA = _finishedB = false;
+        _roundResolved = _isSynchronized = _isWaitingForSecond = false;
+        _discardBoomerangRound = false;
+        _selectionA = _selectionB = null;
+        _firstBoss = _secondBoss = null;
+
+        _roundId++;
+    }
 
 }

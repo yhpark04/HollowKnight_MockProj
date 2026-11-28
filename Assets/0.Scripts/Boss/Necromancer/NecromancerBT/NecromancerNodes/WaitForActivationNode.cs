@@ -11,11 +11,11 @@ public class WaitForActivationNode : Node
     }
     public override NodeState Evaluate()
     {
-        if(startedIdle)
+        if(!startedIdle)
         {
             startedIdle = true;
 
-            boss.Animator.Play("Idle");
+            boss.Animator.Play("idle");
         }
 
         if (!boss.IsActive)

@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 765f65d26e3c4d54ea70604f3915b8a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NecromancerBossEncounter
+  _coordinator: {fileID: 827841645}
   BossA: {fileID: 1114047332}
   BossB: {fileID: 806905729}
   arena: {fileID: 1012275111}
@@ -1698,7 +1699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ca8803ac3c699641a6220ea1a7d24d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NecromancerBoss
-  maxHealth: 10
+  maxHealth: 5
   contactDamage: 1
   playerLayer:
     serializedVersion: 2
@@ -1869,8 +1870,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NecromancerCoordinator
   _bossA: {fileID: 1114047332}
   _bossB: {fileID: 806905729}
-  _minStaggerDelay: 0.4
-  _maxStaggerDelay: 1
+  _minStaggerDelay: 0.3
+  _maxStaggerDelay: 0.7
 --- !u!1 &851412311
 GameObject:
   m_ObjectHideFlags: 0
@@ -2791,7 +2792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ca8803ac3c699641a6220ea1a7d24d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NecromancerBoss
-  maxHealth: 10
+  maxHealth: 5
   contactDamage: 1
   playerLayer:
     serializedVersion: 2

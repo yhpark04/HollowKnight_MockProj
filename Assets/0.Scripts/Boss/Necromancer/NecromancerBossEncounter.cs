@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class NecromancerBossEncounter : MonoBehaviour
 {
+    [SerializeField] private NecromancerCoordinator _coordinator;
+
     [Header("Bosses")]
     [SerializeField] private NecromancerBoss BossA;
     [SerializeField] private NecromancerBoss BossB;
@@ -52,6 +54,8 @@ public class NecromancerBossEncounter : MonoBehaviour
         BossA.EnterPhase2();
         BossB.EnterPhase2();
 
+        _coordinator.ResetCoordinator();
+
         FightEvents.RaisePhaseChanged(_phase);
 
         BossA.ResetState();
@@ -72,5 +76,6 @@ public class NecromancerBossEncounter : MonoBehaviour
         FightEvents.RaisePhaseChanged(_phase);
         FightEvents.RaiseFightEnded();
     }
+
 
 }

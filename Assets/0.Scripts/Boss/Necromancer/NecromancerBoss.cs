@@ -99,12 +99,16 @@ public class NecromancerBoss : EnemyMovement
     }
     public void ResetState()
     {
-        Debug.Log("Necromancer Boss Reset");
-
-        Activate();
-
         currentHealth = maxHealth;
         IsDefeated = false;
+        CurrentAttack = null;
+        _activateBoomerang = null;
+
+        StopMovement();
+        _animator.Rebind();
+        BuildBehaviourTree();
+
+        Activate();
     }
 
 
@@ -173,14 +177,12 @@ public class NecromancerBoss : EnemyMovement
             {
                 new SelectAttackNode(this),
                 coordinatorNode,
+                new AppearNode(this),
                 new ExecuteAttackNode(this),
+                new VanishOutNode(this),
                 new CoordinatorCompleteNode(this, coordinatorNode)
             }),
-            () =>
-            {
-                Debug.Log($"{name}: CHecking Phase 2: {CurrentPhase}");
-                return CurrentPhase == NecromancerPhase.PhaseTwo;
-            }
+            () =>  CurrentPhase == NecromancerPhase.PhaseTwo
         );
 
         return new Sequence(
@@ -198,6 +200,7 @@ public class NecromancerBoss : EnemyMovement
     public void SetVisible(bool visible)
     {
         _sr.enabled = visible;
+        _collider.enabled = visible && !IsDefeated;
     }
 
     public void PrepareAttackPosition()
@@ -239,6 +242,10 @@ public class NecromancerBoss : EnemyMovement
         if(currentHealth <= 0)
         {
             IsDefeated = true;
+
+            if (CurrentPhase == NecromancerPhase.PhaseTwo && _coordinator != null)
+                _coordinator.OnBossDefeated(this);
+
             FightEvents.RaiseBossDefeated(this);
             return;
         }
@@ -281,6 +288,7 @@ public class NecromancerBoss : EnemyMovement
     }
     public void StartDash()
     {
+        dashDirection = CurrentAttack.StartFromLeft ? 1f: -1f;
         _animator.Play("move");
 
         _rb.linearVelocity = new Vector2(dashDirection * _dashSpeed, 0f);

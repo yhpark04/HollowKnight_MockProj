@@ -38,4 +38,10 @@ public class ExecuteAttackNode : Node
             _ => null
         };
     }
+
+    public override void Abort()
+    {
+        currentAttack?.Abort();
+        currentAttack = null;
+    }
 }
