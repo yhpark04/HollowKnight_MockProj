@@ -420,6 +420,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DestroyableEnvironment
   maxHealth: 3
   damageParticles: {fileID: 2798219737262854099, guid: b8bba2cab0882c54faf774fa7b75d9c1, type: 3}
+  worldState: {fileID: 11400000, guid: f26f0c581cfbf344f9005d1874326bf2, type: 2}
+  persistWhenDestroyed: 1
+  objectID: startingroom_wall
 --- !u!61 &222873317
 BoxCollider2D:
   m_ObjectHideFlags: 0

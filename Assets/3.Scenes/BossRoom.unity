@@ -152,6 +152,9 @@ MonoBehaviour:
   BossA: {fileID: 1114047332}
   BossB: {fileID: 806905729}
   arena: {fileID: 1012275111}
+  _startInteraction: {fileID: 1918021960}
+  _worldState: {fileID: 11400000, guid: f26f0c581cfbf344f9005d1874326bf2, type: 2}
+  _encounterID: Cave_Necromancer
 --- !u!4 &32659779
 Transform:
   m_ObjectHideFlags: 0

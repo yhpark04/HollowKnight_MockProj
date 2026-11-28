@@ -4,6 +4,9 @@ public class DestroyableEnvironment : MonoBehaviour, IDamageable
 {
     [SerializeField] private int maxHealth = 1;
     [SerializeField] private ParticleSystem damageParticles;
+    [SerializeField] private WorldState worldState;
+    [SerializeField] private bool persistWhenDestroyed;
+    [SerializeField] private string objectID;
 
     private int currentHealth;
     private ParticleSystem damageParticleInstance;
@@ -11,6 +14,11 @@ public class DestroyableEnvironment : MonoBehaviour, IDamageable
     void Start()
     {
         currentHealth = maxHealth;
+
+        if(persistWhenDestroyed && worldState != null && worldState.IsCompleted(objectID))
+        {
+            Destroy(gameObject);
+        }
     }
     public void TakeDamage(int amount, Vector2 sourcePosition)
     {
@@ -27,6 +35,14 @@ public class DestroyableEnvironment : MonoBehaviour, IDamageable
 
     private void Disable()
     {
+        if(persistWhenDestroyed)
+        {
+            if (worldState == null || string.IsNullOrEmpty(objectID))
+                return;
+
+            worldState.MarkComplete(objectID);
+        }
+
         if(GetComponent<Collider2D>() != null)
             GetComponent<Collider2D>().enabled = false;
         

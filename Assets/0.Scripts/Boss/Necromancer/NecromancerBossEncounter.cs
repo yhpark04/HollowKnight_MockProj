@@ -10,6 +10,10 @@ public class NecromancerBossEncounter : MonoBehaviour
 
     [Header("Arena")]
     [SerializeField] private ArenaController arena;
+    [SerializeField] private StartFightInteraction _startInteraction;
+    [SerializeField] private WorldState _worldState;
+    [SerializeField] private string _encounterID = "Cave_Necromancer";
+    public bool IsCompleted => _worldState.IsCompleted(_encounterID);
 
     private NecromancerPhase _phase;
 
@@ -21,6 +25,21 @@ public class NecromancerBossEncounter : MonoBehaviour
     {
         FightEvents.OnBossDefeated -= HandleBossDefeated;
     }
+
+    private void Start()
+    {
+        if(IsCompleted)
+        {
+            BossA.gameObject.SetActive(false);
+            BossB.gameObject.SetActive(false);
+        }
+        else
+        {
+            BossA.gameObject.SetActive(true);
+            BossB.gameObject.SetActive(true);
+        }
+    }
+
     public void StartEncounter()
     {
         _phase = NecromancerPhase.PhaseOne;
@@ -69,12 +88,27 @@ public class NecromancerBossEncounter : MonoBehaviour
             EndEncounter();
         }
     }
+
+    //private void ResetEncounter()
+    //{
+    //    if (IsCompleted) return;
+    //    _phase = NecromancerPhase.PhaseOne;
+    //    _coordinator.ResetCoordinator();
+    //    BossA.gameObject.SetActive(true);
+    //    BossB.gameObject.SetActive(true);
+
+    //    BossA.ResetForEncounter();
+    //    BossB.ResetForEnctoun
+    //}
     private void EndEncounter()
     {
         _phase = NecromancerPhase.Defeated;
 
+        _worldState.MarkComplete(_encounterID);
+
         FightEvents.RaisePhaseChanged(_phase);
         FightEvents.RaiseFightEnded();
+
     }
 
 

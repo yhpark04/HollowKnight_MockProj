@@ -453,6 +453,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DestroyableEnvironment
   maxHealth: 3
   damageParticles: {fileID: 2798219737262854099, guid: b8bba2cab0882c54faf774fa7b75d9c1, type: 3}
+  worldState: {fileID: 11400000, guid: f26f0c581cfbf344f9005d1874326bf2, type: 2}
+  persistWhenDestroyed: 1
+  objectID: startingroom2_wall
 --- !u!61 &222873317
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -487,7 +490,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.7871283, y: -0.60721326}
+  m_Offset: {x: -0.7871283, y: 0.37220395}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -497,7 +500,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.0749648, y: 3.05403}
+  m_Size: {x: 1.0749648, y: 5.012864}
   m_EdgeRadius: 0
 --- !u!1 &290557354
 GameObject:
